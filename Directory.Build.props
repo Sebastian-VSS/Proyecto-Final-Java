@@ -1,0 +1,18 @@
+<Project>
+  <!-- Configuración compartida por todos los proyectos de la solución. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Genera el archivo XML de documentación a partir de los comentarios /// -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Company>Taller Mecánico - Proyecto Final</Company>
+    <Product>Sistema de Gestión para Taller Mecánico</Product>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <!-- El proyecto de pruebas no necesita documentación XML obligatoria. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'TallerMecanico.Tests'">
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+</Project>

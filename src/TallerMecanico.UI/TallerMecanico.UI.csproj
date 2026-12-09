@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>TallerMecanico</AssemblyName>
+    <RootNamespace>TallerMecanico.UI</RootNamespace>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- Recursos en español como idioma neutro; el inglés se compila como ensamblado satélite "en". -->
+    <NeutralLanguage>es</NeutralLanguage>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TallerMecanico.Domain\TallerMecanico.Domain.csproj" />
+    <ProjectReference Include="..\TallerMecanico.Data\TallerMecanico.Data.csproj" />
+    <ProjectReference Include="..\TallerMecanico.Services\TallerMecanico.Services.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- La configuración se copia junto al ejecutable solo si es más nueva (no sobrescribe cambios guardados). -->
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- CSV de ejemplo para la demostración de la importación. -->
+    <None Include="..\..\samples\catalogo_refacciones.csv" Link="Samples\catalogo_refacciones.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

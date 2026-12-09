@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!-- Las pruebas de integración usan el mismo script SQL y el mismo CSV que se entregan. -->
+  <ItemGroup>
+    <None Include="..\..\database\TallerMecanicoDB.sql" Link="TallerMecanicoDB.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\samples\catalogo_refacciones.csv" Link="catalogo_refacciones.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TallerMecanico.Domain\TallerMecanico.Domain.csproj" />
+    <ProjectReference Include="..\..\src\TallerMecanico.Data\TallerMecanico.Data.csproj" />
+    <ProjectReference Include="..\..\src\TallerMecanico.Services\TallerMecanico.Services.csproj" />
+  </ItemGroup>
+
+</Project>
