@@ -1,0 +1,23 @@
+Codigo,Descripcion,Tipo,Precio,Existencia
+REF-ACE5,Aceite sintético 5W-30 (litro),Refacción,195.00,150
+REF-FACE,Filtro de aceite,Refacción,$145.50,60
+REF-FCOM,Filtro de combustible,Refacción,"1,320.00",15
+REF-FCAB,Filtro de cabina (polen),Refacción,310,20
+REF-BUJ,Bujía de iridio,Refacción,210.00,64
+REF-AMOT,Amortiguador trasero,Refacción,1380.00,8
+REF-RADI,Radiador de aluminio,Refacción,3950.00,2
+REF-TERM,Termostato con empaque,Refacción,420.00,
+REF-BOMB,Bomba de agua,Refacción,1150.00,5
+MO-DIAG,Diagnóstico por computadora (escáner),Servicio,480.00,0
+MO-RADI,Cambio de radiador,Mano de obra,850.00,0
+MO-AIRE,Recarga de aire acondicionado,Servicio,750.00,0
+REF-BALD,Juego de balatas delanteras,Refacción,1010.00,18
+REF-LIMP,"Limpiaparabrisas 22"" (par)",Refacción,280.00,30
+REF-CORR,Banda de accesorios,Refacción,abc,10
+REF-XXXX,,Refacción,99.00,1
+REF-FOCO,Foco H4 halógeno,Juguete,120.00,40
+REF-BAT2,Batería 12V 750 CCA,Refacción,-2800.00,4
+REF-CADE,Cadena de distribución,Refacción,2600.00,3.5
+???,Código inválido,Refacción,10.00,1
+REF-FACE,Filtro de aceite (precio corregido),Refacción,148.00,60
+MO-LAVA,Lavado de motor,Servicio,350.00,0

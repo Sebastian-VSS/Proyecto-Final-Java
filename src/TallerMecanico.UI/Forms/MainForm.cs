@@ -4,7 +4,6 @@ using TallerMecanico.Domain.Enums;
 using TallerMecanico.Services.Business;
 using TallerMecanico.Services.Settings;
 using TallerMecanico.UI.Infrastructure;
-using static System.Net.Mime.MediaTypeNames;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace TallerMecanico.UI.Forms;
@@ -437,7 +436,10 @@ public partial class MainForm : LocalizedForm
     private void mnuExit_Click(object sender, EventArgs e) => Close();
 
     private void mnuAbout_Click(object sender, EventArgs e) =>
-        Dialogs.Info(this, "Msg_About", Application.ProductVersion.Split('+')[0], _services.Settings.FilePath);
+        Dialogs.Info(this, "Msg_About",
+            _services.Settings.Current.BusinessName,
+            Application.ProductVersion.Split('+')[0],
+            _services.Settings.FilePath);
 
     /// <summary>Abre el panel de configuración y recarga si se guardaron cambios.</summary>
     private async void OpenSettings()

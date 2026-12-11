@@ -836,11 +836,14 @@
     <value>Please correct the following:</value>
   </data>
   <data name="Msg_About" xml:space="preserve">
-    <value>Auto Repair Shop Management System
-Version {0}
+    <value>{0}
+Auto Repair Shop Management System
+Version {1}
+
+Developed by: Sebastian, Samuel and Valeria
 
 Settings file:
-{1}</value>
+{2}</value>
   </data>
   <data name="Msg_ConfirmExit" xml:space="preserve">
     <value>Do you want to exit?</value>
