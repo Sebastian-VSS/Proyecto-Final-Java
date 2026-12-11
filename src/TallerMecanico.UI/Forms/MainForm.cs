@@ -4,7 +4,6 @@ using TallerMecanico.Domain.Enums;
 using TallerMecanico.Services.Business;
 using TallerMecanico.Services.Settings;
 using TallerMecanico.UI.Infrastructure;
-using static System.Net.Mime.MediaTypeNames;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace TallerMecanico.UI.Forms;
