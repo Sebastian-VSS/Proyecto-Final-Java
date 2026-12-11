@@ -836,11 +836,14 @@
     <value>Corrija los siguientes datos:</value>
   </data>
   <data name="Msg_About" xml:space="preserve">
-    <value>Sistema de Gestión para Taller Mecánico
-Versión {0}
+    <value>{0}
+Sistema de Gestión para Taller Mecánico
+Versión {1}
+
+Desarrollado por: Sebastian, Samuel y Valeria
 
 Archivo de configuración:
-{1}</value>
+{2}</value>
   </data>
   <data name="Msg_ConfirmExit" xml:space="preserve">
     <value>¿Desea salir del sistema?</value>
