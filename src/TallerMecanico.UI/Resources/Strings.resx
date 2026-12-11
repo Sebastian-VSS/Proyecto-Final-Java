@@ -1,0 +1,1006 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>  <data name="MainForm" xml:space="preserve">
+    <value>Tablero de órdenes</value>
+  </data>
+  <data name="CustomersForm" xml:space="preserve">
+    <value>Clientes y vehículos</value>
+  </data>
+  <data name="VehicleDialog" xml:space="preserve">
+    <value>Vehículo</value>
+  </data>
+  <data name="ServiceOrderForm" xml:space="preserve">
+    <value>Orden de servicio</value>
+  </data>
+  <data name="CatalogForm" xml:space="preserve">
+    <value>Catálogo de servicios y refacciones</value>
+  </data>
+  <data name="CsvImportForm" xml:space="preserve">
+    <value>Importar catálogo desde CSV</value>
+  </data>
+  <data name="ReportsForm" xml:space="preserve">
+    <value>Reportes y exportación</value>
+  </data>
+  <data name="SettingsForm" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="mnuFile" xml:space="preserve">
+    <value>&amp;Archivo</value>
+  </data>
+  <data name="mnuSettings" xml:space="preserve">
+    <value>&amp;Configuración...</value>
+  </data>
+  <data name="mnuExit" xml:space="preserve">
+    <value>&amp;Salir</value>
+  </data>
+  <data name="mnuModules" xml:space="preserve">
+    <value>&amp;Módulos</value>
+  </data>
+  <data name="mnuNewOrder" xml:space="preserve">
+    <value>&amp;Nueva orden de servicio...</value>
+  </data>
+  <data name="mnuCustomers" xml:space="preserve">
+    <value>&amp;Clientes y vehículos...</value>
+  </data>
+  <data name="mnuCatalog" xml:space="preserve">
+    <value>C&amp;atálogo de servicios y refacciones...</value>
+  </data>
+  <data name="mnuReports" xml:space="preserve">
+    <value>&amp;Reportes y exportación...</value>
+  </data>
+  <data name="mnuHelp" xml:space="preserve">
+    <value>A&amp;yuda</value>
+  </data>
+  <data name="mnuAbout" xml:space="preserve">
+    <value>&amp;Acerca de...</value>
+  </data>
+  <data name="tsbNewOrder" xml:space="preserve">
+    <value>+ Nueva orden</value>
+  </data>
+  <data name="tsbNewOrder_Tip" xml:space="preserve">
+    <value>Crear una orden de servicio (Ctrl+N)</value>
+  </data>
+  <data name="tsbCustomers" xml:space="preserve">
+    <value>Clientes</value>
+  </data>
+  <data name="tsbCustomers_Tip" xml:space="preserve">
+    <value>Clientes y vehículos (Ctrl+K)</value>
+  </data>
+  <data name="tsbCatalog" xml:space="preserve">
+    <value>Catálogo</value>
+  </data>
+  <data name="tsbCatalog_Tip" xml:space="preserve">
+    <value>Catálogo e importación CSV (Ctrl+U)</value>
+  </data>
+  <data name="tsbReports" xml:space="preserve">
+    <value>Reportes</value>
+  </data>
+  <data name="tsbReports_Tip" xml:space="preserve">
+    <value>Órdenes cerradas y corte de caja (Ctrl+R)</value>
+  </data>
+  <data name="tsbRefresh" xml:space="preserve">
+    <value>Actualizar (F5)</value>
+  </data>
+  <data name="tsbRefresh_Tip" xml:space="preserve">
+    <value>Volver a consultar las órdenes en SQL Server</value>
+  </data>
+  <data name="tsbSettings" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="tsbSettings_Tip" xml:space="preserve">
+    <value>Parámetros del negocio (appsettings.json)</value>
+  </data>
+  <data name="tslLanguage" xml:space="preserve">
+    <value>Idioma:</value>
+  </data>
+  <data name="cmbLanguage_Tip" xml:space="preserve">
+    <value>Cambia el idioma de inmediato, sin reiniciar</value>
+  </data>
+  <data name="lblView" xml:space="preserve">
+    <value>&amp;Mostrar:</value>
+  </data>
+  <data name="DashboardView_OpenOrders" xml:space="preserve">
+    <value>Órdenes abiertas (todas las fechas)</value>
+  </data>
+  <data name="DashboardView_DaySchedule" xml:space="preserve">
+    <value>Agenda del día seleccionado</value>
+  </data>
+  <data name="lblQuickFilter" xml:space="preserve">
+    <value>&amp;Filtrar:</value>
+  </data>
+  <data name="txtQuickFilter_Tip" xml:space="preserve">
+    <value>Filtra al escribir por folio, cliente, placas o técnico (Ctrl+F, Esc limpia)</value>
+  </data>
+  <data name="lblLegendTitle" xml:space="preserve">
+    <value>Código de colores:</value>
+  </data>
+  <data name="lblLegendOverdue" xml:space="preserve">
+    <value>Retrasada</value>
+  </data>
+  <data name="lblLegendExpress" xml:space="preserve">
+    <value>Express</value>
+  </data>
+  <data name="lblLegendInProgress" xml:space="preserve">
+    <value>En proceso</value>
+  </data>
+  <data name="lblLegendSoon" xml:space="preserve">
+    <value>Inicia en &lt; 1 h</value>
+  </data>
+  <data name="lblLegendNormal" xml:space="preserve">
+    <value>Programada</value>
+  </data>
+  <data name="lblLegendDone" xml:space="preserve">
+    <value>Finalizada</value>
+  </data>
+  <data name="lblLegendCancelled" xml:space="preserve">
+    <value>Cancelada</value>
+  </data>
+  <data name="colOrderId" xml:space="preserve">
+    <value>Folio</value>
+  </data>
+  <data name="colScheduledStart" xml:space="preserve">
+    <value>Programada</value>
+  </data>
+  <data name="colCustomer" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="colVehicle" xml:space="preserve">
+    <value>Vehículo</value>
+  </data>
+  <data name="colTechnician" xml:space="preserve">
+    <value>Técnico</value>
+  </data>
+  <data name="colServiceType" xml:space="preserve">
+    <value>Tipo de servicio</value>
+  </data>
+  <data name="colStatus" xml:space="preserve">
+    <value>Estatus</value>
+  </data>
+  <data name="colTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="lblDetailCustomer" xml:space="preserve">
+    <value>Cliente:</value>
+  </data>
+  <data name="lblDetailVehicle" xml:space="preserve">
+    <value>Vehículo:</value>
+  </data>
+  <data name="lblDetailTechnician" xml:space="preserve">
+    <value>Técnico:</value>
+  </data>
+  <data name="lblDetailSchedule" xml:space="preserve">
+    <value>Horario:</value>
+  </data>
+  <data name="lblDetailServiceType" xml:space="preserve">
+    <value>Tipo:</value>
+  </data>
+  <data name="lblDetailStatus" xml:space="preserve">
+    <value>Estatus:</value>
+  </data>
+  <data name="lblDetailDiagnosis" xml:space="preserve">
+    <value>Diagnóstico:</value>
+  </data>
+  <data name="lblDetailTotals" xml:space="preserve">
+    <value>Importes:</value>
+  </data>
+  <data name="colLineCode" xml:space="preserve">
+    <value>Código</value>
+  </data>
+  <data name="colLineDescription" xml:space="preserve">
+    <value>Concepto</value>
+  </data>
+  <data name="colLineType" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="colLineQuantity" xml:space="preserve">
+    <value>Cant.</value>
+  </data>
+  <data name="colLineUnitPrice" xml:space="preserve">
+    <value>Precio unitario</value>
+  </data>
+  <data name="colLineTotal" xml:space="preserve">
+    <value>Importe</value>
+  </data>
+  <data name="btnEditOrder" xml:space="preserve">
+    <value>&amp;Editar</value>
+  </data>
+  <data name="btnEditOrder_Tip" xml:space="preserve">
+    <value>Abrir la orden (doble clic o Enter)</value>
+  </data>
+  <data name="btnStartOrder" xml:space="preserve">
+    <value>&amp;Iniciar</value>
+  </data>
+  <data name="btnStartOrder_Tip" xml:space="preserve">
+    <value>Cambiar a En proceso</value>
+  </data>
+  <data name="btnCompleteOrder" xml:space="preserve">
+    <value>&amp;Finalizar</value>
+  </data>
+  <data name="btnCompleteOrder_Tip" xml:space="preserve">
+    <value>Cerrar la orden como finalizada</value>
+  </data>
+  <data name="btnCancelOrder" xml:space="preserve">
+    <value>Ca&amp;ncelar orden</value>
+  </data>
+  <data name="Detail_Title" xml:space="preserve">
+    <value>Orden #{0}</value>
+  </data>
+  <data name="Detail_NoSelection" xml:space="preserve">
+    <value>Seleccione una orden para ver su detalle</value>
+  </data>
+  <data name="Detail_Subtotal" xml:space="preserve">
+    <value>Subtotal: {0}</value>
+  </data>
+  <data name="Detail_Discount" xml:space="preserve">
+    <value>Descuentos: {0}</value>
+  </data>
+  <data name="Detail_Surcharge" xml:space="preserve">
+    <value>Recargos: {0}</value>
+  </data>
+  <data name="Detail_Tax" xml:space="preserve">
+    <value>Impuestos: {0}</value>
+  </data>
+  <data name="Detail_Total" xml:space="preserve">
+    <value>TOTAL: {0}</value>
+  </data>
+  <data name="Status_OrderCount" xml:space="preserve">
+    <value>Mostrando {0} órdenes · {1} abiertas</value>
+  </data>
+  <data name="OrderStatus_Pending" xml:space="preserve">
+    <value>Pendiente</value>
+  </data>
+  <data name="OrderStatus_InProgress" xml:space="preserve">
+    <value>En proceso</value>
+  </data>
+  <data name="OrderStatus_Completed" xml:space="preserve">
+    <value>Finalizada</value>
+  </data>
+  <data name="OrderStatus_Cancelled" xml:space="preserve">
+    <value>Cancelada</value>
+  </data>
+  <data name="ServiceType_Standard" xml:space="preserve">
+    <value>Estándar</value>
+  </data>
+  <data name="ServiceType_Express" xml:space="preserve">
+    <value>Urgente / Express</value>
+  </data>
+  <data name="ServiceType_Warranty" xml:space="preserve">
+    <value>Con garantía</value>
+  </data>
+  <data name="CatalogItemType_Labor" xml:space="preserve">
+    <value>Mano de obra</value>
+  </data>
+  <data name="CatalogItemType_Part" xml:space="preserve">
+    <value>Refacción</value>
+  </data>
+  <data name="ImportAction_Insert" xml:space="preserve">
+    <value>Nuevo</value>
+  </data>
+  <data name="ImportAction_Update" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="ImportAction_NoChange" xml:space="preserve">
+    <value>Sin cambios</value>
+  </data>
+  <data name="LogSeverity_Warning" xml:space="preserve">
+    <value>Advertencia</value>
+  </data>
+  <data name="LogSeverity_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="lblSearch" xml:space="preserve">
+    <value>&amp;Buscar:</value>
+  </data>
+  <data name="txtSearch_Tip" xml:space="preserve">
+    <value>La búsqueda se actualiza mientras escribe</value>
+  </data>
+  <data name="chkIncludeInactive" xml:space="preserve">
+    <value>Incluir dados de baja</value>
+  </data>
+  <data name="btnNewCustomer" xml:space="preserve">
+    <value>&amp;Nuevo cliente</value>
+  </data>
+  <data name="btnNewCustomer_Tip" xml:space="preserve">
+    <value>Capturar un cliente nuevo (Ctrl+N)</value>
+  </data>
+  <data name="colFullName" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="colPhone" xml:space="preserve">
+    <value>Teléfono</value>
+  </data>
+  <data name="colEmail" xml:space="preserve">
+    <value>Correo</value>
+  </data>
+  <data name="colIsMember" xml:space="preserve">
+    <value>Membresía</value>
+  </data>
+  <data name="colVehicleCount" xml:space="preserve">
+    <value>Vehículos</value>
+  </data>
+  <data name="colIsActive" xml:space="preserve">
+    <value>Activo</value>
+  </data>
+  <data name="lblFullName" xml:space="preserve">
+    <value>Nombre &amp;completo:</value>
+  </data>
+  <data name="lblPhone" xml:space="preserve">
+    <value>&amp;Teléfono:</value>
+  </data>
+  <data name="txtPhone_Tip" xml:space="preserve">
+    <value>10 dígitos, solo números</value>
+  </data>
+  <data name="lblEmail" xml:space="preserve">
+    <value>C&amp;orreo:</value>
+  </data>
+  <data name="lblAddress" xml:space="preserve">
+    <value>&amp;Domicilio:</value>
+  </data>
+  <data name="chkIsMember" xml:space="preserve">
+    <value>Cliente con &amp;membresía (descuento)</value>
+  </data>
+  <data name="chkIsMember_Tip" xml:space="preserve">
+    <value>Recibe el descuento por membresía configurado en appsettings.json</value>
+  </data>
+  <data name="btnSaveCustomer" xml:space="preserve">
+    <value>&amp;Guardar</value>
+  </data>
+  <data name="btnSaveCustomer_Tip" xml:space="preserve">
+    <value>Guardar cambios (Ctrl+S)</value>
+  </data>
+  <data name="btnCancelEdit" xml:space="preserve">
+    <value>Deshacer cambios</value>
+  </data>
+  <data name="btnDeactivateCustomer" xml:space="preserve">
+    <value>Dar de &amp;baja</value>
+  </data>
+  <data name="btnDeactivateCustomer_Tip" xml:space="preserve">
+    <value>Baja lógica: el cliente y sus vehículos se conservan en el historial</value>
+  </data>
+  <data name="grpVehicles" xml:space="preserve">
+    <value>Vehículos del cliente</value>
+  </data>
+  <data name="colPlate" xml:space="preserve">
+    <value>Placas</value>
+  </data>
+  <data name="colMake" xml:space="preserve">
+    <value>Marca</value>
+  </data>
+  <data name="colModel" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="colYear" xml:space="preserve">
+    <value>Año</value>
+  </data>
+  <data name="colColor" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="btnAddVehicle" xml:space="preserve">
+    <value>&amp;Agregar vehículo</value>
+  </data>
+  <data name="btnEditVehicle" xml:space="preserve">
+    <value>&amp;Editar vehículo</value>
+  </data>
+  <data name="btnDeactivateVehicle" xml:space="preserve">
+    <value>Baja de vehículo</value>
+  </data>
+  <data name="Customer_NewTitle" xml:space="preserve">
+    <value>Nuevo cliente</value>
+  </data>
+  <data name="Customer_EditTitle" xml:space="preserve">
+    <value>Editando: {0}</value>
+  </data>
+  <data name="lblPlate" xml:space="preserve">
+    <value>&amp;Placas:</value>
+  </data>
+  <data name="lblMake" xml:space="preserve">
+    <value>&amp;Marca:</value>
+  </data>
+  <data name="lblModel" xml:space="preserve">
+    <value>M&amp;odelo:</value>
+  </data>
+  <data name="lblYear" xml:space="preserve">
+    <value>&amp;Año:</value>
+  </data>
+  <data name="lblVin" xml:space="preserve">
+    <value>&amp;VIN (opcional):</value>
+  </data>
+  <data name="lblColor" xml:space="preserve">
+    <value>&amp;Color:</value>
+  </data>
+  <data name="btnAccept" xml:space="preserve">
+    <value>&amp;Guardar</value>
+  </data>
+  <data name="btnCancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="btnClose" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Vehicle_NewTitle" xml:space="preserve">
+    <value>Nuevo vehículo</value>
+  </data>
+  <data name="Vehicle_EditTitle" xml:space="preserve">
+    <value>Vehículo {0}</value>
+  </data>
+  <data name="grpGeneral" xml:space="preserve">
+    <value>Datos de la orden</value>
+  </data>
+  <data name="lblCustomer" xml:space="preserve">
+    <value>&amp;Cliente:</value>
+  </data>
+  <data name="lblVehicle" xml:space="preserve">
+    <value>&amp;Vehículo:</value>
+  </data>
+  <data name="lblTechnician" xml:space="preserve">
+    <value>&amp;Técnico:</value>
+  </data>
+  <data name="lblServiceType" xml:space="preserve">
+    <value>Tipo de &amp;servicio:</value>
+  </data>
+  <data name="cmbServiceType_Tip" xml:space="preserve">
+    <value>Estándar: descuentos por volumen y membresía · Express: recargos por prioridad y horario · Garantía: cubre mano de obra y parte de las refacciones</value>
+  </data>
+  <data name="lblDate" xml:space="preserve">
+    <value>&amp;Fecha:</value>
+  </data>
+  <data name="lblStartTime" xml:space="preserve">
+    <value>&amp;Hora de inicio:</value>
+  </data>
+  <data name="lblDuration" xml:space="preserve">
+    <value>&amp;Duración (min):</value>
+  </data>
+  <data name="lblEndTime" xml:space="preserve">
+    <value>Termina:</value>
+  </data>
+  <data name="lblStatus" xml:space="preserve">
+    <value>&amp;Estatus:</value>
+  </data>
+  <data name="lblDiagnosis" xml:space="preserve">
+    <value>Dia&amp;gnóstico:</value>
+  </data>
+  <data name="grpLines" xml:space="preserve">
+    <value>Servicios y refacciones aplicados</value>
+  </data>
+  <data name="lblCatalogItem" xml:space="preserve">
+    <value>Conce&amp;pto:</value>
+  </data>
+  <data name="lblQuantity" xml:space="preserve">
+    <value>Ca&amp;ntidad:</value>
+  </data>
+  <data name="btnAddLine" xml:space="preserve">
+    <value>&amp;Agregar</value>
+  </data>
+  <data name="btnAddLine_Tip" xml:space="preserve">
+    <value>Agregar al presupuesto (Enter)</value>
+  </data>
+  <data name="btnRemoveLine" xml:space="preserve">
+    <value>&amp;Quitar</value>
+  </data>
+  <data name="btnRemoveLine_Tip" xml:space="preserve">
+    <value>Quitar el renglón seleccionado (Supr)</value>
+  </data>
+  <data name="grpTotals" xml:space="preserve">
+    <value>Cálculo del costo</value>
+  </data>
+  <data name="lblSubtotal" xml:space="preserve">
+    <value>Subtotal:</value>
+  </data>
+  <data name="lblDiscount" xml:space="preserve">
+    <value>Descuentos:</value>
+  </data>
+  <data name="lblSurcharge" xml:space="preserve">
+    <value>Recargos:</value>
+  </data>
+  <data name="lblTax" xml:space="preserve">
+    <value>Impuestos:</value>
+  </data>
+  <data name="lblTotal" xml:space="preserve">
+    <value>TOTAL:</value>
+  </data>
+  <data name="lblAppliedRules" xml:space="preserve">
+    <value>Reglas aplicadas:</value>
+  </data>
+  <data name="btnSaveOrder" xml:space="preserve">
+    <value>&amp;Guardar orden</value>
+  </data>
+  <data name="btnSaveOrder_Tip" xml:space="preserve">
+    <value>Valida la agenda y guarda (Ctrl+S)</value>
+  </data>
+  <data name="Order_NewTitle" xml:space="preserve">
+    <value>Nueva orden de servicio</value>
+  </data>
+  <data name="Order_EditTitle" xml:space="preserve">
+    <value>Orden de servicio #{0}</value>
+  </data>
+  <data name="Availability_Free" xml:space="preserve">
+    <value>✔ Técnico disponible en ese horario</value>
+  </data>
+  <data name="Availability_Conflict" xml:space="preserve">
+    <value>✖ Traslape con la orden #{0} ({1} – {2})</value>
+  </data>
+  <data name="Availability_OutsideHours" xml:space="preserve">
+    <value>⚠ Fuera del horario del taller (solo Express)</value>
+  </data>
+  <data name="Availability_Unknown" xml:space="preserve">
+    <value>No se pudo verificar la agenda</value>
+  </data>
+  <data name="Rule_VolumeDiscount" xml:space="preserve">
+    <value>Descuento por volumen</value>
+  </data>
+  <data name="Rule_MemberDiscount" xml:space="preserve">
+    <value>Descuento por membresía</value>
+  </data>
+  <data name="Rule_ExpressSurcharge" xml:space="preserve">
+    <value>Recargo express</value>
+  </data>
+  <data name="Rule_AfterHoursSurcharge" xml:space="preserve">
+    <value>Recargo fuera de horario</value>
+  </data>
+  <data name="Rule_WarrantyLabor" xml:space="preserve">
+    <value>Garantía: mano de obra</value>
+  </data>
+  <data name="Rule_WarrantyParts" xml:space="preserve">
+    <value>Garantía: refacciones</value>
+  </data>
+  <data name="Rule_DiscountCap" xml:space="preserve">
+    <value>Ajuste por tope de descuento</value>
+  </data>
+  <data name="Rule_None" xml:space="preserve">
+    <value>Sin descuentos ni recargos</value>
+  </data>
+  <data name="btnImportCsv" xml:space="preserve">
+    <value>&amp;Importar CSV...</value>
+  </data>
+  <data name="btnImportCsv_Tip" xml:space="preserve">
+    <value>Carga masiva con previsualización y auditoría (Ctrl+I)</value>
+  </data>
+  <data name="colCode" xml:space="preserve">
+    <value>Código</value>
+  </data>
+  <data name="colDescription" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="colItemType" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="colUnitPrice" xml:space="preserve">
+    <value>Precio unitario</value>
+  </data>
+  <data name="colStock" xml:space="preserve">
+    <value>Existencia</value>
+  </data>
+  <data name="colUpdatedAt" xml:space="preserve">
+    <value>Actualizado</value>
+  </data>
+  <data name="Catalog_Count" xml:space="preserve">
+    <value>{0} elementos en el catálogo</value>
+  </data>
+  <data name="btnBrowse" xml:space="preserve">
+    <value>&amp;Seleccionar archivo...</value>
+  </data>
+  <data name="tabPreview" xml:space="preserve">
+    <value>Previsualización</value>
+  </data>
+  <data name="tabLog" xml:space="preserve">
+    <value>Bitácora de errores</value>
+  </data>
+  <data name="colLine" xml:space="preserve">
+    <value>Línea</value>
+  </data>
+  <data name="colCurrentPrice" xml:space="preserve">
+    <value>Precio actual</value>
+  </data>
+  <data name="colAction" xml:space="preserve">
+    <value>Acción</value>
+  </data>
+  <data name="colLogLine" xml:space="preserve">
+    <value>Línea</value>
+  </data>
+  <data name="colLogSeverity" xml:space="preserve">
+    <value>Severidad</value>
+  </data>
+  <data name="colLogMessage" xml:space="preserve">
+    <value>Mensaje</value>
+  </data>
+  <data name="btnApplyImport" xml:space="preserve">
+    <value>&amp;Sincronizar con la base de datos</value>
+  </data>
+  <data name="btnApplyImport_Tip" xml:space="preserve">
+    <value>Inserta los nuevos y actualiza precios en una sola transacción</value>
+  </data>
+  <data name="Csv_OpenTitle" xml:space="preserve">
+    <value>Seleccione el archivo CSV del catálogo</value>
+  </data>
+  <data name="Csv_SelectFile" xml:space="preserve">
+    <value>Seleccione un archivo CSV para previsualizarlo y auditarlo.</value>
+  </data>
+  <data name="Csv_Summary" xml:space="preserve">
+    <value>Líneas leídas: {0} · Nuevos: {1} · Actualizar: {2} · Sin cambios: {3} · Errores: {4} · Advertencias: {5}</value>
+  </data>
+  <data name="Csv_ColumnCount" xml:space="preserve">
+    <value>Faltan columnas (solo se encontraron {0})</value>
+  </data>
+  <data name="Csv_DescriptionTruncated" xml:space="preserve">
+    <value>Descripción mayor a 200 caracteres; se recortó ({0})</value>
+  </data>
+  <data name="Csv_DuplicateCode" xml:space="preserve">
+    <value>Código repetido {0}; se conserva esta última aparición</value>
+  </data>
+  <data name="Csv_Empty" xml:space="preserve">
+    <value>El archivo no contiene filas de datos{0}</value>
+  </data>
+  <data name="Csv_EmptyDescription" xml:space="preserve">
+    <value>Descripción vacía (código {0})</value>
+  </data>
+  <data name="Csv_InvalidCode" xml:space="preserve">
+    <value>Código inválido: &apos;{0}&apos;</value>
+  </data>
+  <data name="Csv_InvalidPrice" xml:space="preserve">
+    <value>Precio inválido: &apos;{0}&apos;</value>
+  </data>
+  <data name="Csv_InvalidStock" xml:space="preserve">
+    <value>Existencia inválida: &apos;{0}&apos;</value>
+  </data>
+  <data name="Csv_InvalidType" xml:space="preserve">
+    <value>Tipo no reconocido: &apos;{0}&apos; (use Servicio o Refacción)</value>
+  </data>
+  <data name="Csv_NoHeader" xml:space="preserve">
+    <value>Sin encabezado: se asume el orden Código, Descripción, Tipo, Precio, Existencia{0}</value>
+  </data>
+  <data name="Csv_StockDefaulted" xml:space="preserve">
+    <value>Existencia vacía; se asume 0 ({0})</value>
+  </data>
+  <data name="Csv_UnclosedQuote" xml:space="preserve">
+    <value>Comillas sin cerrar: {0}</value>
+  </data>
+  <data name="rbClosedOrders" xml:space="preserve">
+    <value>Órdenes cerradas</value>
+  </data>
+  <data name="rbCashCut" xml:space="preserve">
+    <value>Corte de caja del día</value>
+  </data>
+  <data name="lblFrom" xml:space="preserve">
+    <value>&amp;Desde:</value>
+  </data>
+  <data name="lblTo" xml:space="preserve">
+    <value>&amp;Hasta:</value>
+  </data>
+  <data name="lblDay" xml:space="preserve">
+    <value>&amp;Día:</value>
+  </data>
+  <data name="btnGenerate" xml:space="preserve">
+    <value>&amp;Generar</value>
+  </data>
+  <data name="btnExportCsv" xml:space="preserve">
+    <value>&amp;Exportar a CSV...</value>
+  </data>
+  <data name="colClosedAt" xml:space="preserve">
+    <value>Cerrada</value>
+  </data>
+  <data name="colOrderCount" xml:space="preserve">
+    <value>Órdenes</value>
+  </data>
+  <data name="colSubtotal" xml:space="preserve">
+    <value>Subtotal</value>
+  </data>
+  <data name="colDiscount" xml:space="preserve">
+    <value>Descuentos</value>
+  </data>
+  <data name="colSurcharge" xml:space="preserve">
+    <value>Recargos</value>
+  </data>
+  <data name="colTax" xml:space="preserve">
+    <value>Impuestos</value>
+  </data>
+  <data name="Report_SaveTitle" xml:space="preserve">
+    <value>Guardar reporte CSV</value>
+  </data>
+  <data name="Report_Total" xml:space="preserve">
+    <value>{0} orden(es) · Total cobrado: {1}</value>
+  </data>
+  <data name="Report_TotalRow" xml:space="preserve">
+    <value>TOTAL</value>
+  </data>
+  <data name="tabGeneral" xml:space="preserve">
+    <value>Negocio</value>
+  </data>
+  <data name="tabPricing" xml:space="preserve">
+    <value>Reglas de cálculo</value>
+  </data>
+  <data name="tabDatabase" xml:space="preserve">
+    <value>Base de datos</value>
+  </data>
+  <data name="lblBusinessName" xml:space="preserve">
+    <value>&amp;Nombre comercial:</value>
+  </data>
+  <data name="lblTaxRate" xml:space="preserve">
+    <value>&amp;Impuesto (%):</value>
+  </data>
+  <data name="lblOpeningTime" xml:space="preserve">
+    <value>Hora de &amp;apertura:</value>
+  </data>
+  <data name="lblClosingTime" xml:space="preserve">
+    <value>Hora de &amp;cierre:</value>
+  </data>
+  <data name="lblCurrency" xml:space="preserve">
+    <value>&amp;Moneda:</value>
+  </data>
+  <data name="lblDefaultLanguage" xml:space="preserve">
+    <value>Idioma por &amp;defecto:</value>
+  </data>
+  <data name="lblDefaultDuration" xml:space="preserve">
+    <value>Duración predeterminada (min):</value>
+  </data>
+  <data name="lblExpressSurcharge" xml:space="preserve">
+    <value>Recargo servicio express (%):</value>
+  </data>
+  <data name="lblAfterHoursSurcharge" xml:space="preserve">
+    <value>Recargo fuera de horario (%):</value>
+  </data>
+  <data name="lblMemberDiscount" xml:space="preserve">
+    <value>Descuento por membresía (%):</value>
+  </data>
+  <data name="lblWarrantyLabor" xml:space="preserve">
+    <value>Garantía: cobertura de mano de obra (%):</value>
+  </data>
+  <data name="lblWarrantyParts" xml:space="preserve">
+    <value>Garantía: cobertura de refacciones (%):</value>
+  </data>
+  <data name="lblMaxDiscount" xml:space="preserve">
+    <value>Tope de descuento acumulado (%):</value>
+  </data>
+  <data name="lblVolumeTiers" xml:space="preserve">
+    <value>Descuentos escalonados por volumen de refacciones:</value>
+  </data>
+  <data name="colMinQuantity" xml:space="preserve">
+    <value>Desde (piezas)</value>
+  </data>
+  <data name="colTierRate" xml:space="preserve">
+    <value>Descuento (%)</value>
+  </data>
+  <data name="lblConnectionString" xml:space="preserve">
+    <value>Cadena de conexión a SQL Server:</value>
+  </data>
+  <data name="btnTestConnection" xml:space="preserve">
+    <value>&amp;Probar conexión</value>
+  </data>
+  <data name="lblSettingsFile" xml:space="preserve">
+    <value>Archivo de configuración:</value>
+  </data>
+  <data name="btnSaveSettings" xml:space="preserve">
+    <value>&amp;Guardar en appsettings.json</value>
+  </data>
+  <data name="Settings_ConnectionOk" xml:space="preserve">
+    <value>✔ Conexión exitosa.</value>
+  </data>
+  <data name="Settings_ConnectionFailed" xml:space="preserve">
+    <value>✖ No se pudo conectar: {0}</value>
+  </data>
+  <data name="Title_Info" xml:space="preserve">
+    <value>Información</value>
+  </data>
+  <data name="Title_Warning" xml:space="preserve">
+    <value>Advertencia</value>
+  </data>
+  <data name="Title_Confirm" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="Title_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Title_Validation" xml:space="preserve">
+    <value>Datos incorrectos</value>
+  </data>
+  <data name="Msg_ValidationHeader" xml:space="preserve">
+    <value>Corrija los siguientes datos:</value>
+  </data>
+  <data name="Msg_About" xml:space="preserve">
+    <value>Sistema de Gestión para Taller Mecánico
+Versión {0}
+
+Archivo de configuración:
+{1}</value>
+  </data>
+  <data name="Msg_ConfirmExit" xml:space="preserve">
+    <value>¿Desea salir del sistema?</value>
+  </data>
+  <data name="Msg_ConfirmCancel" xml:space="preserve">
+    <value>¿Cancelar la orden #{0}? Esta acción no se puede deshacer.</value>
+  </data>
+  <data name="Msg_ConfirmComplete" xml:space="preserve">
+    <value>¿Marcar la orden #{0} como finalizada? Ya no podrá editarse.</value>
+  </data>
+  <data name="Msg_ConfirmDeactivateCustomer" xml:space="preserve">
+    <value>¿Dar de baja a {0} y a todos sus vehículos?</value>
+  </data>
+  <data name="Msg_ConfirmDeactivateVehicle" xml:space="preserve">
+    <value>¿Dar de baja el vehículo {0}?</value>
+  </data>
+  <data name="Msg_ConnectionFailed" xml:space="preserve">
+    <value>No se pudo conectar a SQL Server.
+
+{0}
+
+¿Desea abrir la configuración para revisar la cadena de conexión?</value>
+  </data>
+  <data name="Msg_CustomerCreated" xml:space="preserve">
+    <value>Cliente {0} registrado correctamente.</value>
+  </data>
+  <data name="Msg_CustomerUpdated" xml:space="preserve">
+    <value>Cliente {0} actualizado correctamente.</value>
+  </data>
+  <data name="Msg_DiscardChanges" xml:space="preserve">
+    <value>Hay cambios sin guardar. ¿Desea descartarlos?</value>
+  </data>
+  <data name="Msg_ExportDone" xml:space="preserve">
+    <value>Archivo exportado correctamente:
+{0}</value>
+  </data>
+  <data name="Msg_ImportDone" xml:space="preserve">
+    <value>Sincronización terminada.
+
+Insertados: {0}
+Actualizados: {1}
+Sin cambios: {2}</value>
+  </data>
+  <data name="Msg_ImportWithErrors" xml:space="preserve">
+    <value>El archivo tiene {0} fila(s) con errores que se omitirán.
+¿Sincronizar las {1} fila(s) válidas con cambios?</value>
+  </data>
+  <data name="Msg_OrderSaved" xml:space="preserve">
+    <value>Orden #{0} guardada.
+Total: {1}</value>
+  </data>
+  <data name="Msg_ReportEmpty" xml:space="preserve">
+    <value>No hay información para el periodo seleccionado.</value>
+  </data>
+  <data name="Msg_SelectCatalogItem" xml:space="preserve">
+    <value>Seleccione un servicio o refacción del catálogo.</value>
+  </data>
+  <data name="Msg_SettingsLoadError" xml:space="preserve">
+    <value>El archivo appsettings.json no se pudo leer correctamente; se usaron valores predeterminados.
+
+Detalle: {0}</value>
+  </data>
+  <data name="Msg_SettingsSaved" xml:space="preserve">
+    <value>Configuración guardada en:
+{0}</value>
+  </data>
+  <data name="Err_Database" xml:space="preserve">
+    <value>Error de base de datos. Verifique que SQL Server esté disponible y revise la cadena de conexión en Configuración.
+
+Detalle: {0}</value>
+  </data>
+  <data name="Err_File" xml:space="preserve">
+    <value>No se pudo leer o escribir el archivo.
+
+Detalle: {0}</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>Ocurrió un error inesperado.
+
+Detalle: {0}</value>
+  </data>
+  <data name="Schedule_Conflict" xml:space="preserve">
+    <value>El técnico ya tiene la orden #{0} de {1} a {2}.</value>
+  </data>
+  <data name="Schedule_EndBeforeStart" xml:space="preserve">
+    <value>La hora de fin debe ser posterior a la de inicio.</value>
+  </data>
+  <data name="Schedule_InPast" xml:space="preserve">
+    <value>No se puede agendar una orden nueva en el pasado.</value>
+  </data>
+  <data name="Schedule_OutsideHours" xml:space="preserve">
+    <value>El horario debe estar entre {0} y {1} (solo el servicio Express puede salir de ese horario).</value>
+  </data>
+  <data name="Val_Required" xml:space="preserve">
+    <value>Dato obligatorio.</value>
+  </data>
+  <data name="Val_FullName" xml:space="preserve">
+    <value>El nombre debe tener entre 3 y 120 caracteres.</value>
+  </data>
+  <data name="Val_Phone" xml:space="preserve">
+    <value>El teléfono debe tener 10 dígitos.</value>
+  </data>
+  <data name="Val_PhoneDuplicate" xml:space="preserve">
+    <value>Ya existe otro cliente activo con ese teléfono.</value>
+  </data>
+  <data name="Val_Email" xml:space="preserve">
+    <value>El correo no tiene un formato válido.</value>
+  </data>
+  <data name="Val_MaxLength" xml:space="preserve">
+    <value>El texto excede {0} caracteres.</value>
+  </data>
+  <data name="Val_Plate" xml:space="preserve">
+    <value>Placas inválidas (5 a 10 letras, dígitos o guiones).</value>
+  </data>
+  <data name="Val_PlateDuplicate" xml:space="preserve">
+    <value>Esas placas ya están registradas en otro vehículo activo.</value>
+  </data>
+  <data name="Val_Year" xml:space="preserve">
+    <value>El año debe estar entre {0} y {1}.</value>
+  </data>
+  <data name="Val_Vin" xml:space="preserve">
+    <value>El VIN debe tener 17 caracteres (sin I, O ni Q).</value>
+  </data>
+  <data name="Val_Diagnosis" xml:space="preserve">
+    <value>Describa el diagnóstico (mínimo 5 caracteres).</value>
+  </data>
+  <data name="Val_NoLines" xml:space="preserve">
+    <value>Agregue al menos un servicio o refacción.</value>
+  </data>
+  <data name="Val_OrderNotFound" xml:space="preserve">
+    <value>La orden #{0} ya no existe.</value>
+  </data>
+  <data name="Val_StatusTransition" xml:space="preserve">
+    <value>No se permite cambiar de {0} a {1}.</value>
+  </data>
+  <data name="Val_Quantity" xml:space="preserve">
+    <value>La cantidad debe ser mayor que 0 y como máximo 999.</value>
+  </data>
+  <data name="Val_DateRange" xml:space="preserve">
+    <value>La fecha final no puede ser anterior a la inicial.</value>
+  </data>
+  <data name="Val_BusinessName" xml:space="preserve">
+    <value>El nombre comercial es obligatorio (máximo 100 caracteres).</value>
+  </data>
+  <data name="Val_BusinessHours" xml:space="preserve">
+    <value>La hora de cierre debe ser posterior a la de apertura.</value>
+  </data>
+  <data name="Val_Currency" xml:space="preserve">
+    <value>La moneda debe ser un código de 3 letras.</value>
+  </data>
+  <data name="Val_Language" xml:space="preserve">
+    <value>Idioma no soportado.</value>
+  </data>
+  <data name="Val_Duration" xml:space="preserve">
+    <value>La duración debe estar entre 15 y 600 minutos.</value>
+  </data>
+  <data name="Val_Rate" xml:space="preserve">
+    <value>Los porcentajes deben estar entre 0 y 100.</value>
+  </data>
+  <data name="Val_Tiers" xml:space="preserve">
+    <value>Escalones inválidos: la cantidad debe ser mayor que 0 y el descuento entre 0 y 100.</value>
+  </data>
+</root>
