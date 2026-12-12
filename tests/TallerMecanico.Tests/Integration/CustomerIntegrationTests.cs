@@ -14,10 +14,14 @@ namespace TallerMecanico.Tests.Integration;
 [Trait("Category", "Integration")]
 public class CustomerIntegrationTests
 {
+    /// <summary>Base de datos de prueba compartida por las pruebas de la clase.</summary>
     private readonly DatabaseFixture _db;
+    /// <summary>Repositorio de clientes sobre la base de prueba.</summary>
     private readonly CustomerRepository _customers;
+    /// <summary>Repositorio de vehículos sobre la base de prueba.</summary>
     private readonly VehicleRepository _vehicles;
 
+    /// <summary>Crea los repositorios sobre la base de prueba.</summary>
     public CustomerIntegrationTests(DatabaseFixture db)
     {
         _db = db;
@@ -25,6 +29,7 @@ public class CustomerIntegrationTests
         _vehicles = new VehicleRepository(db.ConnectionFactory);
     }
 
+    /// <summary>El script SQL crea la base con sus datos de ejemplo.</summary>
     [Fact]
     public async Task Script_CreatesSeedData()
     {
@@ -32,6 +37,7 @@ public class CustomerIntegrationTests
         Assert.True(await _db.ScalarAsync<int>("SELECT COUNT(*) FROM dbo.CatalogItems") >= 20);
     }
 
+    /// <summary>Un cliente se inserta, se lee y se actualiza sin perder datos.</summary>
     [Fact]
     public async Task Customer_Crud_RoundTrip()
     {
@@ -48,6 +54,7 @@ public class CustomerIntegrationTests
         Assert.Equal(1, loaded.VehicleCount);
     }
 
+    /// <summary>La búsqueda encuentra clientes por nombre, teléfono y placas.</summary>
     [Fact]
     public async Task Customer_Search_FindsByNamePhoneAndPlate()
     {
@@ -57,6 +64,7 @@ public class CustomerIntegrationTests
         Assert.Contains(await _customers.SearchAsync(vehicle.Plate.ToLowerInvariant()), c => c.Id == customer.Id);
     }
 
+    /// <summary>La baja de un cliente es lógica y da de baja sus vehículos en la misma transacción.</summary>
     [Fact]
     public async Task Customer_Deactivate_IsLogicalAndCascadesToVehiclesInTransaction()
     {
@@ -69,6 +77,7 @@ public class CustomerIntegrationTests
         Assert.False((await _vehicles.GetByIdAsync(vehicle.Id))!.IsActive);
     }
 
+    /// <summary>Un intento de inyección SQL en la búsqueda se trata como texto normal.</summary>
     [Fact]
     public async Task Search_SqlInjectionAttempt_IsTreatedAsPlainText()
     {
@@ -78,6 +87,7 @@ public class CustomerIntegrationTests
         Assert.True(await _db.ScalarAsync<int>("SELECT COUNT(*) FROM dbo.Customers") > 0);
     }
 
+    /// <summary>El servicio rechaza placas que ya tiene otro vehículo activo.</summary>
     [Fact]
     public async Task CustomerService_DuplicatePlate_IsRejected()
     {
@@ -90,6 +100,7 @@ public class CustomerIntegrationTests
         Assert.Equal("Val_PlateDuplicate", Assert.Single(ex.Result.Errors).MessageKey);
     }
 
+    /// <summary>El conflicto de horario se detecta contra la agenda real guardada en la base.</summary>
     [Fact]
     public async Task ScheduleConflict_IsDetectedAgainstRealAgenda()
     {

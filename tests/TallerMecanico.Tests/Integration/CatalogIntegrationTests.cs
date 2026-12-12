@@ -14,10 +14,13 @@ namespace TallerMecanico.Tests.Integration;
 [Trait("Category", "Integration")]
 public class CatalogIntegrationTests
 {
+    /// <summary>Base de datos de prueba compartida por las pruebas de la clase.</summary>
     private readonly DatabaseFixture _db;
 
+    /// <summary>Recibe la base de datos de prueba.</summary>
     public CatalogIntegrationTests(DatabaseFixture db) => _db = db;
 
+    /// <summary>Importa un CSV de punta a punta: inserta conceptos nuevos y actualiza precios en la base.</summary>
     [Fact]
     public async Task CsvImport_EndToEnd_InsertsAndUpdatesPrices()
     {
@@ -46,6 +49,7 @@ public class CatalogIntegrationTests
         File.Delete(path);
     }
 
+    /// <summary>Los reportes de órdenes cerradas y el corte de caja salen de los datos de ejemplo del script.</summary>
     [Fact]
     public async Task Reports_ClosedOrdersAndCashCut_ComeFromSeedData()
     {

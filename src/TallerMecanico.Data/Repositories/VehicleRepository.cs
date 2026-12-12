@@ -9,9 +9,11 @@ namespace TallerMecanico.Data.Repositories;
 /// </summary>
 public sealed class VehicleRepository : IVehicleRepository
 {
+    /// <summary>Columnas que leen todas las consultas de vehículos.</summary>
     private const string SelectColumns =
         "SELECT VehicleId, CustomerId, Plate, Make, Model, [Year], Vin, Color, IsActive FROM dbo.Vehicles";
 
+    /// <summary>Fábrica que crea las conexiones a SQL Server.</summary>
     private readonly SqlConnectionFactory _connectionFactory;
 
     /// <summary>

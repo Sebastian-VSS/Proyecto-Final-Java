@@ -20,6 +20,9 @@ public static class CsvLineParser
         int commas = 0;
         int semicolons = 0;
         bool inQuotes = false;
+
+        // Los delimitadores dentro de comillas son parte del texto ("Filtro, aceite"),
+        // así que solo se cuentan los que aparecen fuera de ellas.
         foreach (char c in headerLine)
         {
             if (c == '"')
@@ -53,6 +56,9 @@ public static class CsvLineParser
         StringBuilder current = new();
         bool inQuotes = false;
 
+        // Máquina de estados de un solo recorrido, O(n):
+        //  - Fuera de comillas: el delimitador cierra el campo y una comilla abre un campo entre comillas.
+        //  - Dentro de comillas: todo es texto, incluido el delimitador, hasta la comilla de cierre.
         for (int i = 0; i < line.Length; i++)
         {
             char c = line[i];
@@ -91,6 +97,8 @@ public static class CsvLineParser
             }
         }
 
+        // El último campo no termina en delimitador; se agrega al salir del ciclo.
+        // Si el ciclo terminó dentro de comillas, la fila está mal formada y la auditoría lo registra.
         fields.Add(current.ToString());
         hasUnclosedQuote = inQuotes;
         return fields;

@@ -14,12 +14,19 @@ namespace TallerMecanico.UI.Forms;
 /// </summary>
 public partial class ServiceOrderForm : LocalizedForm
 {
+    /// <summary>Servicios de la aplicación: repositorios, reglas de negocio y configuración.</summary>
     private readonly AppServices _services;
+    /// <summary>Orden que se está capturando o editando.</summary>
     private readonly ServiceOrder _order;
+    /// <summary>Fuente de datos de la tabla de renglones.</summary>
     private readonly BindingSource _linesSource = new();
+    /// <summary>Relaciona cada campo validado con su control, para marcar el error junto al control.</summary>
     private readonly Dictionary<string, Control> _fieldControls;
+    /// <summary>Indica que el formulario está cargando datos; evita recalcular y marcar cambios.</summary>
     private bool _isLoading = true;
+    /// <summary>Indica si hay cambios sin guardar.</summary>
     private bool _isDirty;
+    /// <summary>Número de la última revisión de disponibilidad; descarta resultados de revisiones anteriores.</summary>
     private int _availabilityVersion;
 
     /// <summary>
@@ -225,6 +232,7 @@ public partial class ServiceOrderForm : LocalizedForm
         OrderField_Changed(sender, e);
     }
 
+    /// <summary>Carga los vehículos del cliente elegido.</summary>
     private async Task LoadVehiclesAsync()
     {
         cmbVehicle.Items.Clear();
@@ -268,6 +276,7 @@ public partial class ServiceOrderForm : LocalizedForm
     //  Renglones
     // =====================================================================
 
+    /// <summary>Agrega el concepto elegido como renglón.</summary>
     private void btnAddLine_Click(object sender, EventArgs e) => AddSelectedLine();
 
     /// <summary>Enter en el concepto o la cantidad agrega el renglón (evento de teclado).</summary>
@@ -280,6 +289,7 @@ public partial class ServiceOrderForm : LocalizedForm
         }
     }
 
+    /// <summary>Agrega a la orden el concepto elegido con la cantidad indicada y recalcula el costo.</summary>
     private void AddSelectedLine()
     {
         if (cmbCatalogItem.SelectedItem is not CatalogItem item)
@@ -298,6 +308,7 @@ public partial class ServiceOrderForm : LocalizedForm
         OrderField_Changed(this, EventArgs.Empty);
     }
 
+    /// <summary>Quita el renglón seleccionado.</summary>
     private void btnRemoveLine_Click(object sender, EventArgs e) => RemoveSelectedLine();
 
     /// <summary>Supr elimina el renglón seleccionado.</summary>
@@ -310,6 +321,7 @@ public partial class ServiceOrderForm : LocalizedForm
         }
     }
 
+    /// <summary>Quita el renglón seleccionado si la orden sigue abierta.</summary>
     private void RemoveSelectedLine()
     {
         if (!_order.IsOpen || dgvLines.CurrentRow?.DataBoundItem is not ServiceOrderLine line)
@@ -322,6 +334,7 @@ public partial class ServiceOrderForm : LocalizedForm
         OrderField_Changed(this, EventArgs.Empty);
     }
 
+    /// <summary>Vuelve a mostrar los renglones de la orden en la tabla.</summary>
     private void RefreshLines()
     {
         _linesSource.DataSource = _order.Lines.ToList();
@@ -345,6 +358,7 @@ public partial class ServiceOrderForm : LocalizedForm
         }
     }
 
+    /// <summary>Al terminar de editar una cantidad, limpia el error de la fila y recalcula el costo.</summary>
     private void dgvLines_CellEndEdit(object sender, DataGridViewCellEventArgs e)
     {
         dgvLines.Rows[e.RowIndex].ErrorText = string.Empty;
@@ -355,6 +369,7 @@ public partial class ServiceOrderForm : LocalizedForm
     /// <summary>Evita el cuadro de error predeterminado de la tabla (el mensaje lo pone CellValidating).</summary>
     private void dgvLines_DataError(object sender, DataGridViewDataErrorEventArgs e) => e.ThrowException = false;
 
+    /// <summary>Traduce el tipo de concepto y da formato de moneda a los importes.</summary>
     private void dgvLines_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
     {
         if (e.Value is CatalogItemType type)

@@ -10,12 +10,14 @@ namespace TallerMecanico.Tests.Unit;
 /// </summary>
 public class DashboardAndCatalogTests
 {
+    /// <summary>Un concepto del catálogo no acepta precio negativo.</summary>
     [Fact]
     public void CatalogItem_RejectsNegativePrice()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => new CatalogItem { UnitPrice = -1 });
     }
 
+    /// <summary>La urgencia clasifica las órdenes para los colores del tablero.</summary>
     [Fact]
     public void Urgency_ClassifiesOrdersForDashboardColors()
     {

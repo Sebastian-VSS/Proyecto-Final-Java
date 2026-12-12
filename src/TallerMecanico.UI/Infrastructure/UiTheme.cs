@@ -33,6 +33,7 @@ public static class UiTheme
     /// </summary>
     public static readonly Icon? AppIcon = LoadAppIcon();
 
+    /// <summary>Lee el ícono incrustado en el ensamblado; <c>null</c> si no se encuentra.</summary>
     private static Icon? LoadAppIcon()
     {
         using Stream? stream = typeof(UiTheme).Assembly.GetManifestResourceStream("TallerMecanico.UI.app.ico");

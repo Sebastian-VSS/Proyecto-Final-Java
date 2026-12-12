@@ -11,6 +11,7 @@ namespace TallerMecanico.Data.Repositories;
 /// </summary>
 public sealed class ServiceOrderRepository : IServiceOrderRepository
 {
+    /// <summary>Consulta base de órdenes, unida con los nombres del cliente, el vehículo y el técnico.</summary>
     private const string SelectOrders = """
         SELECT o.ServiceOrderId, o.CustomerId, o.VehicleId, o.TechnicianId, o.ScheduledStart, o.ScheduledEnd,
                o.Diagnosis, o.ServiceType, o.Status, o.Subtotal, o.DiscountAmount, o.SurchargeAmount,
@@ -24,6 +25,7 @@ public sealed class ServiceOrderRepository : IServiceOrderRepository
         JOIN dbo.Technicians t ON t.TechnicianId = o.TechnicianId
         """;
 
+    /// <summary>Fábrica que crea las conexiones a SQL Server.</summary>
     private readonly SqlConnectionFactory _connectionFactory;
 
     /// <summary>

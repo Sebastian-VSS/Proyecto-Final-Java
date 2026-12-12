@@ -9,6 +9,7 @@ namespace TallerMecanico.Services.Business;
 /// </summary>
 public sealed class ReportService
 {
+    /// <summary>Repositorio de órdenes de servicio.</summary>
     private readonly IServiceOrderRepository _orderRepository;
 
     /// <summary>

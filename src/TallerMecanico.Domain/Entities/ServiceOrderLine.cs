@@ -9,6 +9,7 @@ namespace TallerMecanico.Domain.Entities;
 /// </summary>
 public sealed class ServiceOrderLine : EntityBase
 {
+    /// <summary>Valor interno de <see cref="Quantity"/>.</summary>
     private decimal _quantity = 1;
 
     /// <summary>

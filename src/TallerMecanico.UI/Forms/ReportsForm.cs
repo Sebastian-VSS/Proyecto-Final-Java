@@ -13,9 +13,13 @@ namespace TallerMecanico.UI.Forms;
 /// </summary>
 public partial class ReportsForm : LocalizedForm
 {
+    /// <summary>Servicios de la aplicación: repositorios, reglas de negocio y configuración.</summary>
     private readonly AppServices _services;
+    /// <summary>Órdenes del último reporte de órdenes cerradas.</summary>
     private IReadOnlyList<ServiceOrder> _closedOrders = [];
+    /// <summary>Renglones del último corte de caja.</summary>
     private IReadOnlyList<CashCutLine> _cashCut = [];
+    /// <summary>Indica si el último reporte se generó bien y se puede exportar.</summary>
     private bool _hasData;
 
     /// <summary>
@@ -47,6 +51,7 @@ public partial class ReportsForm : LocalizedForm
         dgvReport.Invalidate();
     }
 
+    /// <summary>Propone la última semana como rango y configura las columnas.</summary>
     private void ReportsForm_Load(object sender, EventArgs e)
     {
         dtpFrom.Value = DateTime.Today.AddDays(-7);
@@ -178,6 +183,7 @@ public partial class ReportsForm : LocalizedForm
         UpdateTotalLabel();
     }
 
+    /// <summary>Agrega a la tabla una columna de texto enlazada a una propiedad.</summary>
     private DataGridViewTextBoxColumn AddColumn(string name, string property, bool fill = false)
     {
         DataGridViewTextBoxColumn column = new()
@@ -192,6 +198,7 @@ public partial class ReportsForm : LocalizedForm
         return column;
     }
 
+    /// <summary>Agrega una columna de importe alineada a la derecha con dos decimales.</summary>
     private void AddMoneyColumn(string name, string property)
     {
         DataGridViewTextBoxColumn column = AddColumn(name, property);

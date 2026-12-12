@@ -16,14 +16,18 @@ namespace TallerMecanico.Tests.Unit;
 /// </summary>
 public class ServiceOrderServiceTests
 {
+    /// <summary>Repositorio falso de órdenes, en memoria.</summary>
     private readonly FakeOrderRepository _orders = new();
+    /// <summary>Servicio que se prueba.</summary>
     private readonly ServiceOrderService _service;
 
+    /// <summary>Crea el servicio con repositorios falsos y un reloj fijo a las 8:00.</summary>
     public ServiceOrderServiceTests()
     {
         _service = new ServiceOrderService(_orders, new FakeTechnicianRepository(), new FakeSettings(), () => At(8));
     }
 
+    /// <summary>Crea una orden de prueba con el horario y el tipo de servicio indicados.</summary>
     private static ServiceOrder NewOrder(int startHour, int endHour, ServiceType type = ServiceType.Standard)
     {
         ServiceOrder order = new()
@@ -40,6 +44,7 @@ public class ServiceOrderServiceTests
         return order;
     }
 
+    /// <summary>En un horario libre, la orden se guarda con sus totales calculados y dispara OrderSaved.</summary>
     [Fact]
     public async Task SaveAsync_FreeSlot_PersistsWithCalculatedTotalsAndRaisesEvent()
     {
@@ -54,6 +59,7 @@ public class ServiceOrderServiceTests
         Assert.Same(order, notified);
     }
 
+    /// <summary>En un horario ocupado, guardar lanza una excepción con el conflicto.</summary>
     [Fact]
     public async Task SaveAsync_OverlappingSlot_ThrowsScheduleConflict()
     {
@@ -68,6 +74,7 @@ public class ServiceOrderServiceTests
         Assert.Empty(_orders.Saved);
     }
 
+    /// <summary>Al reprogramar una orden no choca contra su propio horario.</summary>
     [Fact]
     public async Task ValidateAsync_ReschedulingSameOrder_IgnoresItsOwnSlot()
     {
@@ -80,6 +87,7 @@ public class ServiceOrderServiceTests
         Assert.True(result.IsValid);
     }
 
+    /// <summary>Si faltan datos y renglones se reportan todos los campos a la vez.</summary>
     [Fact]
     public async Task ValidateAsync_MissingDataAndLines_ReportsAllFields()
     {
@@ -92,30 +100,41 @@ public class ServiceOrderServiceTests
 
     // ---------------- Dobles de prueba ----------------
 
+    /// <summary>Configuración falsa con los valores de <see cref="TestData.Settings"/>.</summary>
     private sealed class FakeSettings : ISettingsService
     {
+        /// <summary>Configuración vigente.</summary>
         public AppSettings Current { get; } = Settings();
 
+        /// <summary>No se usa en estas pruebas.</summary>
         public event EventHandler<SettingsChangedEventArgs>? SettingsChanged { add { } remove { } }
 
+        /// <summary>No se usa en estas pruebas.</summary>
         public void Save(AppSettings settings) => throw new NotSupportedException();
     }
 
+    /// <summary>Repositorio falso de técnicos.</summary>
     private sealed class FakeTechnicianRepository : ITechnicianRepository
     {
+        /// <summary>Devuelve un solo técnico activo.</summary>
         public Task<IReadOnlyList<Technician>> GetActiveAsync() =>
             Task.FromResult<IReadOnlyList<Technician>>([new Technician { Id = 1, FullName = "Técnico" }]);
     }
 
+    /// <summary>Repositorio falso de órdenes que guarda en listas en memoria.</summary>
     private sealed class FakeOrderRepository : IServiceOrderRepository
     {
+        /// <summary>Citas ya agendadas que devuelve la consulta de agenda.</summary>
         public List<ScheduledSlot> Slots { get; } = [];
 
+        /// <summary>Órdenes que guardó el servicio.</summary>
         public List<ServiceOrder> Saved { get; } = [];
 
+        /// <summary>Devuelve las citas agendadas, sin la orden excluida.</summary>
         public Task<IReadOnlyList<ScheduledSlot>> GetTechnicianSlotsAsync(int technicianId, DateOnly day, int excludeOrderId) =>
             Task.FromResult<IReadOnlyList<ScheduledSlot>>(Slots.Where(s => s.ServiceOrderId != excludeOrderId).ToList());
 
+        /// <summary>Guarda la orden en memoria y le asigna un id.</summary>
         public Task<int> InsertAsync(ServiceOrder order)
         {
             order.Id = 2000 + Saved.Count;
@@ -123,19 +142,24 @@ public class ServiceOrderServiceTests
             return Task.FromResult(order.Id);
         }
 
+        /// <summary>Registra la orden actualizada.</summary>
         public Task UpdateAsync(ServiceOrder order)
         {
             Saved.Add(order);
             return Task.CompletedTask;
         }
 
+        /// <summary>Busca una orden guardada por su id.</summary>
         public Task<ServiceOrder?> GetByIdAsync(int id) => Task.FromResult(Saved.Find(o => o.Id == id));
 
+        /// <summary>No se usa: devuelve una lista vacía.</summary>
         public Task<IReadOnlyList<ServiceOrder>> GetByScheduleRangeAsync(DateTime from, DateTime to, params OrderStatus[] statuses) =>
             Task.FromResult<IReadOnlyList<ServiceOrder>>([]);
 
+        /// <summary>No se usa: devuelve una lista vacía.</summary>
         public Task<IReadOnlyList<ServiceOrder>> GetOpenAsync() => Task.FromResult<IReadOnlyList<ServiceOrder>>([]);
 
+        /// <summary>No se usa: devuelve una lista vacía.</summary>
         public Task<IReadOnlyList<ServiceOrder>> GetClosedAsync(DateTime from, DateTime to) =>
             Task.FromResult<IReadOnlyList<ServiceOrder>>([]);
     }

@@ -1,5 +1,6 @@
 ﻿namespace TallerMecanico.UI.Forms;
 
+/// <summary>Parte de <see cref="MainForm"/> generada por el Diseñador de Windows Forms: controles y su distribución.</summary>
 partial class MainForm
 {
     /// <summary>Contenedor de componentes del diseñador.</summary>
@@ -19,6 +20,7 @@ partial class MainForm
 
     #region Código generado por el Diseñador de Windows Forms
 
+    /// <summary>Crea, configura y acomoda los controles. Código generado por el Diseñador; no se edita a mano.</summary>
     private void InitializeComponent()
     {
         this.components = new System.ComponentModel.Container();

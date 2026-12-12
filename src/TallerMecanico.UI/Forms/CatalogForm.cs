@@ -8,7 +8,9 @@ namespace TallerMecanico.UI.Forms;
 /// </summary>
 public partial class CatalogForm : LocalizedForm
 {
+    /// <summary>Servicios de la aplicación: repositorios, reglas de negocio y configuración.</summary>
     private readonly AppServices _services;
+    /// <summary>Número de conceptos mostrados, para el contador.</summary>
     private int _itemCount;
 
     /// <summary>
@@ -34,6 +36,7 @@ public partial class CatalogForm : LocalizedForm
         dgvCatalog.Invalidate();
     }
 
+    /// <summary>Carga el catálogo al abrir la ventana.</summary>
     private async void CatalogForm_Load(object sender, EventArgs e) => await SearchAsync();
 
     /// <summary>Esc cierra, Ctrl+I importa.</summary>
@@ -49,18 +52,21 @@ public partial class CatalogForm : LocalizedForm
         }
     }
 
+    /// <summary>Reinicia el temporizador: la búsqueda se hace cuando el usuario deja de escribir.</summary>
     private void txtSearch_TextChanged(object sender, EventArgs e)
     {
         tmrSearch.Stop();
         tmrSearch.Start();
     }
 
+    /// <summary>Busca cuando vence el temporizador.</summary>
     private async void tmrSearch_Tick(object sender, EventArgs e)
     {
         tmrSearch.Stop();
         await SearchAsync();
     }
 
+    /// <summary>Busca conceptos con el texto capturado y actualiza la tabla y el contador.</summary>
     private async Task SearchAsync()
     {
         IReadOnlyList<CatalogItem> items = [];
@@ -70,6 +76,7 @@ public partial class CatalogForm : LocalizedForm
         lblCatalogCount.Text = Localizer.F("Catalog_Count", _itemCount);
     }
 
+    /// <summary>Traduce los valores de enumeración y da formato de moneda al precio.</summary>
     private void dgvCatalog_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
     {
         if (e.Value is Enum value)

@@ -1,5 +1,6 @@
 ﻿namespace TallerMecanico.UI.Forms;
 
+/// <summary>Parte de <see cref="ReportsForm"/> generada por el Diseñador de Windows Forms: controles y su distribución.</summary>
 partial class ReportsForm
 {
     /// <summary>Contenedor de componentes del diseñador.</summary>
@@ -19,6 +20,7 @@ partial class ReportsForm
 
     #region Código generado por el Diseñador de Windows Forms
 
+    /// <summary>Crea, configura y acomoda los controles. Código generado por el Diseñador; no se edita a mano.</summary>
     private void InitializeComponent()
     {
         this.components = new System.ComponentModel.Container();

@@ -19,6 +19,7 @@ public sealed partial class DatabaseFixture : IAsyncLifetime
     /// <summary>Nombre de la base de datos exclusiva para pruebas.</summary>
     public const string DatabaseName = "TallerMecanicoDB_Tests";
 
+    /// <summary>Servidor de pruebas: la variable TALLER_TEST_SERVER o, si no existe, LocalDB.</summary>
     private readonly string _server =
         Environment.GetEnvironmentVariable("TALLER_TEST_SERVER") is { Length: > 0 } server ? server : @"(localdb)\MSSQLLocalDB";
 
@@ -82,6 +83,7 @@ public sealed partial class DatabaseFixture : IAsyncLifetime
         return (customer, vehicle);
     }
 
+    /// <summary>Arma la cadena de conexión con autenticación de Windows para la base indicada.</summary>
     private string BuildConnectionString(string database) => new SqlConnectionStringBuilder
     {
         DataSource = _server,
@@ -91,6 +93,7 @@ public sealed partial class DatabaseFixture : IAsyncLifetime
         ConnectTimeout = 60
     }.ConnectionString;
 
+    /// <summary>Línea que solo contiene GO: separa los lotes del script SQL.</summary>
     [GeneratedRegex(@"^\s*GO\s*$", RegexOptions.Multiline | RegexOptions.IgnoreCase)]
     private static partial Regex GoSeparator();
 }

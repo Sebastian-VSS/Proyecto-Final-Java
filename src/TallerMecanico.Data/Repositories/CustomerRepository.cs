@@ -9,12 +9,14 @@ namespace TallerMecanico.Data.Repositories;
 /// </summary>
 public sealed class CustomerRepository : ICustomerRepository
 {
+    /// <summary>Consulta base de clientes; incluye cuántos vehículos activos tiene cada uno.</summary>
     private const string SelectColumns = """
         SELECT c.CustomerId, c.FullName, c.Phone, c.Email, c.Address, c.IsMember, c.IsActive, c.CreatedAt,
                (SELECT COUNT(*) FROM dbo.Vehicles v WHERE v.CustomerId = c.CustomerId AND v.IsActive = 1) AS VehicleCount
         FROM dbo.Customers c
         """;
 
+    /// <summary>Fábrica que crea las conexiones a SQL Server.</summary>
     private readonly SqlConnectionFactory _connectionFactory;
 
     /// <summary>

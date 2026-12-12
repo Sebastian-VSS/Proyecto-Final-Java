@@ -14,7 +14,9 @@ namespace TallerMecanico.UI.Forms;
 /// </summary>
 public partial class SettingsForm : LocalizedForm
 {
+    /// <summary>Servicios de la aplicación: repositorios, reglas de negocio y configuración.</summary>
     private readonly AppServices _services;
+    /// <summary>Relaciona cada campo validado con su control, para marcar el error junto al control.</summary>
     private readonly Dictionary<string, Control> _fieldControls;
 
     /// <summary>
@@ -181,7 +183,9 @@ public partial class SettingsForm : LocalizedForm
         return true;
     }
 
+    /// <summary>Convierte una tasa (0.16) en porcentaje (16) para mostrarla.</summary>
     private static decimal ToPercent(decimal rate) => Math.Clamp(rate * 100m, 0m, 100m);
 
+    /// <summary>Convierte un porcentaje capturado (16) en tasa (0.16).</summary>
     private static decimal ToRate(decimal percent) => Math.Round(percent / 100m, 4);
 }

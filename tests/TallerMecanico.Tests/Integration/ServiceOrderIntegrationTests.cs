@@ -12,10 +12,14 @@ namespace TallerMecanico.Tests.Integration;
 [Trait("Category", "Integration")]
 public class ServiceOrderIntegrationTests
 {
+    /// <summary>Base de datos de prueba compartida por las pruebas de la clase.</summary>
     private readonly DatabaseFixture _db;
+    /// <summary>Repositorio del catálogo sobre la base de prueba.</summary>
     private readonly CatalogRepository _catalog;
+    /// <summary>Repositorio de órdenes sobre la base de prueba.</summary>
     private readonly ServiceOrderRepository _orders;
 
+    /// <summary>Crea los repositorios sobre la base de prueba.</summary>
     public ServiceOrderIntegrationTests(DatabaseFixture db)
     {
         _db = db;
@@ -23,6 +27,7 @@ public class ServiceOrderIntegrationTests
         _orders = new ServiceOrderRepository(db.ConnectionFactory);
     }
 
+    /// <summary>Una orden se guarda con sus renglones y después se actualiza, en transacción.</summary>
     [Fact]
     public async Task ServiceOrder_InsertWithLines_ThenUpdate_InTransaction()
     {
@@ -55,6 +60,7 @@ public class ServiceOrderIntegrationTests
             "SELECT COUNT(*) FROM dbo.ServiceOrderLines WHERE ServiceOrderId = @Id", ("@Id", id)));
     }
 
+    /// <summary>Si un renglón es inválido también se revierte el encabezado de la orden (rollback).</summary>
     [Fact]
     public async Task ServiceOrder_InvalidLine_RollsBackHeader()
     {

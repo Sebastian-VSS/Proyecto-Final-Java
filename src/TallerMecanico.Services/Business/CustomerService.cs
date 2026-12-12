@@ -10,7 +10,9 @@ namespace TallerMecanico.Services.Business;
 /// </summary>
 public sealed partial class CustomerService
 {
+    /// <summary>Repositorio de clientes.</summary>
     private readonly ICustomerRepository _customerRepository;
+    /// <summary>Repositorio de vehículos.</summary>
     private readonly IVehicleRepository _vehicleRepository;
 
     /// <summary>

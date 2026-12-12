@@ -8,6 +8,7 @@ namespace TallerMecanico.Data;
 /// </summary>
 public sealed class SqlConnectionFactory
 {
+    /// <summary>Devuelve la cadena de conexión vigente, que puede cambiar desde la configuración.</summary>
     private readonly Func<string> _connectionStringProvider;
 
     /// <summary>

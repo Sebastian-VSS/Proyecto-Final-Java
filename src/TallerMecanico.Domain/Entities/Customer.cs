@@ -7,7 +7,9 @@ namespace TallerMecanico.Domain.Entities;
 /// </summary>
 public sealed class Customer : Person
 {
+    /// <summary>Valor interno de <see cref="Email"/>.</summary>
     private string _email = string.Empty;
+    /// <summary>Valor interno de <see cref="Address"/>.</summary>
     private string _address = string.Empty;
 
     /// <summary>

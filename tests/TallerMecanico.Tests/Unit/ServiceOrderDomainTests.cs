@@ -10,6 +10,7 @@ namespace TallerMecanico.Tests.Unit;
 /// </summary>
 public class ServiceOrderDomainTests
 {
+    /// <summary>Solo se permiten las transiciones de estatus válidas.</summary>
     [Theory]
     [InlineData(OrderStatus.Pending, OrderStatus.InProgress, true)]
     [InlineData(OrderStatus.InProgress, OrderStatus.Completed, true)]
@@ -31,6 +32,7 @@ public class ServiceOrderDomainTests
         }
     }
 
+    /// <summary>Cerrar la orden registra la fecha de cierre y reabrirla la borra.</summary>
     [Fact]
     public void ServiceOrder_ClosingSetsClosedAt_ReopeningClearsIt()
     {
@@ -43,6 +45,7 @@ public class ServiceOrderDomainTests
         Assert.False(order.IsOpen);
     }
 
+    /// <summary>Agregar dos veces el mismo concepto suma las cantidades en un solo renglón.</summary>
     [Fact]
     public void ServiceOrder_AddLine_MergesSameCatalogItem()
     {
@@ -55,12 +58,14 @@ public class ServiceOrderDomainTests
         Assert.Equal(5, order.Lines[0].Quantity);
     }
 
+    /// <summary>Un renglón no acepta cantidad cero.</summary>
     [Fact]
     public void ServiceOrderLine_RejectsZeroQuantity()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => new ServiceOrderLine { Quantity = 0 });
     }
 
+    /// <summary>La configuración con valores inválidos se rechaza.</summary>
     [Fact]
     public void Settings_InvalidValues_AreRejected()
     {

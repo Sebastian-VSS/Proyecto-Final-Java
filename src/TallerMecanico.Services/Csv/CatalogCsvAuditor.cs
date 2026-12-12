@@ -240,15 +240,19 @@ public static class CatalogReconciler
         ArgumentNullException.ThrowIfNull(rows);
         ArgumentNullException.ThrowIfNull(existing);
 
+        // Un solo recorrido, O(n): cada búsqueda por código en el diccionario es O(1).
         List<CatalogImportRow> result = new(rows.Count);
         foreach (CatalogImportRow row in rows)
         {
+            // Caso 1: el código no existe en la base, así que el concepto es nuevo.
             if (!existing.TryGetValue(row.Code, out CatalogItem? current))
             {
                 result.Add(row with { Action = ImportAction.Insert, CurrentPrice = null });
                 continue;
             }
 
+            // Casos 2 y 3: el código ya existe. Se actualiza si cambió cualquier dato o si estaba dado
+            // de baja; si todo es igual no se toca. Se guarda el precio actual para mostrar la diferencia.
             bool changed = current.UnitPrice != row.UnitPrice
                 || current.Stock != row.Stock
                 || current.ItemType != row.ItemType

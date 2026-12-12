@@ -9,6 +9,7 @@ namespace TallerMecanico.Data.Repositories;
 /// </summary>
 public sealed class TechnicianRepository : ITechnicianRepository
 {
+    /// <summary>Fábrica que crea las conexiones a SQL Server.</summary>
     private readonly SqlConnectionFactory _connectionFactory;
 
     /// <summary>
