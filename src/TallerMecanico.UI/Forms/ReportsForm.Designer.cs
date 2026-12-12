@@ -121,6 +121,7 @@ partial class ReportsForm
         this.dgvReport.Name = "dgvReport";
         this.dgvReport.ReadOnly = true;
         this.dgvReport.TabIndex = 1;
+        this.dgvReport.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvReport_CellFormatting);
         //
         // lblReportTotal
         //

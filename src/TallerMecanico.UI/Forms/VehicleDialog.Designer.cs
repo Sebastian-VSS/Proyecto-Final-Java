@@ -67,13 +67,14 @@ partial class VehicleDialog
         this.tlpVehicle.Dock = System.Windows.Forms.DockStyle.Fill;
         this.tlpVehicle.Name = "tlpVehicle";
         this.tlpVehicle.Padding = new System.Windows.Forms.Padding(12);
-        this.tlpVehicle.RowCount = 6;
+        this.tlpVehicle.RowCount = 7;
         this.tlpVehicle.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
         this.tlpVehicle.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
         this.tlpVehicle.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
         this.tlpVehicle.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
         this.tlpVehicle.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
         this.tlpVehicle.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+        this.tlpVehicle.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
         this.tlpVehicle.TabIndex = 0;
         //
         // lblPlate

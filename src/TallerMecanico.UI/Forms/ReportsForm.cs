@@ -184,7 +184,9 @@ public partial class ReportsForm : LocalizedForm
         {
             Name = name,
             DataPropertyName = property,
-            AutoSizeMode = fill ? DataGridViewAutoSizeColumnMode.Fill : DataGridViewAutoSizeColumnMode.AllCells
+            AutoSizeMode = fill ? DataGridViewAutoSizeColumnMode.Fill : DataGridViewAutoSizeColumnMode.AllCells,
+            // Sin mínimo, las columnas de relleno quedan casi invisibles cuando las demás ocupan el ancho.
+            MinimumWidth = fill ? 160 : 5
         };
         dgvReport.Columns.Add(column);
         return column;
@@ -195,6 +197,19 @@ public partial class ReportsForm : LocalizedForm
         DataGridViewTextBoxColumn column = AddColumn(name, property);
         column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
         column.DefaultCellStyle.Format = "N2";
+    }
+
+    /// <summary>
+    /// Traduce el tipo de servicio al idioma activo; sin esto la tabla mostraría el nombre
+    /// interno de la enumeración (Standard, Express, Warranty).
+    /// </summary>
+    private void dgvReport_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+    {
+        if (e.RowIndex >= 0 && dgvReport.Columns[e.ColumnIndex].Name == "colServiceType" && e.Value is Enum value)
+        {
+            e.Value = Localizer.EnumText(value);
+            e.FormattingApplied = true;
+        }
     }
 
     /// <summary>Muestra el total cobrado del reporte.</summary>
