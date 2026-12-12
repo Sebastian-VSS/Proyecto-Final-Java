@@ -16,6 +16,10 @@ public class LocalizedForm : Form
         Font = UiTheme.BaseFont;
         AutoScaleMode = AutoScaleMode.Dpi;
         KeyPreview = true; // Permite atajos de teclado a nivel formulario.
+        if (UiTheme.AppIcon is not null)
+        {
+            Icon = UiTheme.AppIcon;
+        }
     }
 
     /// <summary>
