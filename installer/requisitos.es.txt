@@ -1,0 +1,17 @@
+﻿ANTES DE INSTALAR
+
+Requisitos del equipo
+  - Windows 10 u 11 de 64 bits.
+  - SQL Server 2019 o posterior. La edición Express, que es gratuita, es suficiente;
+    LocalDB también funciona.
+  - No necesita instalar .NET: el sistema ya lo incluye.
+
+Qué hace este instalador
+  1. Copia el sistema en la carpeta que usted elija.
+  2. Crea el acceso directo en el menú Inicio y, si lo pide, en el escritorio.
+  3. Configura el servidor de SQL Server que usará el sistema.
+  4. Si lo pide, crea la base de datos TallerMecanicoDB con datos de ejemplo.
+     Si esa base de datos ya existe, la deja tal como está: el instalador nunca borra datos.
+
+Si todavía no tiene SQL Server, puede instalar el sistema de todos modos y crear la base
+de datos después. El Manual de instalación explica cómo hacerlo.

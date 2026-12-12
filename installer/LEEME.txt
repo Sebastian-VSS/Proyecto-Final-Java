@@ -1,0 +1,31 @@
+﻿SISTEMA DE GESTIÓN PARA TALLER MECÁNICO - Instalador
+Versión 1.0.0
+Desarrollado por: Sebastian, Samuel y Valeria
+
+REQUISITOS
+  - Windows 10 u 11 de 64 bits.
+  - SQL Server 2019 o posterior (la edición Express gratuita es suficiente; LocalDB también funciona).
+  - No necesita instalar .NET: el sistema ya lo incluye.
+
+INSTALACIÓN
+  1. Extraiga este .ZIP (clic derecho > Extraer todo).
+  2. Ejecute TallerMecanico-Setup-1.0.0.exe.
+  3. Elija "Instalar para todos los usuarios" (pide permisos de administrador) o
+     "Instalar para mí solamente".
+  4. En la página "Base de datos" confirme el servidor de SQL Server. El instalador sugiere
+     el que detecta en el equipo, normalmente .\SQLEXPRESS.
+  5. Deje marcada la casilla "Crear la base de datos TallerMecanicoDB con datos de ejemplo".
+     Si la base de datos ya existe, el instalador la conserva sin cambios.
+  6. Termine el asistente y abra el sistema desde el menú Inicio: "Taller Mecánico".
+
+Si Windows SmartScreen muestra "Windows protegió su PC", haga clic en "Más información" y
+luego en "Ejecutar de todas formas". El aviso aparece porque el instalador no está firmado
+digitalmente.
+
+DESINSTALACIÓN
+  Configuración de Windows > Aplicaciones > Aplicaciones instaladas >
+  "Sistema de Gestión para Taller Mecánico" > Desinstalar.
+  La base de datos TallerMecanicoDB no se borra al desinstalar.
+
+El Manual de instalación (Entrega 05) explica cada paso con capturas de pantalla, cómo
+instalar SQL Server Express y cómo resolver los problemas más comunes.

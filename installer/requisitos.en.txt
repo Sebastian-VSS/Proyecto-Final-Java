@@ -1,0 +1,16 @@
+﻿BEFORE YOU INSTALL
+
+System requirements
+  - 64-bit Windows 10 or 11.
+  - SQL Server 2019 or later. The free Express edition is enough; LocalDB also works.
+  - You do not need to install .NET: it is included with the application.
+
+What this setup does
+  1. Copies the application to the folder you choose.
+  2. Creates a Start menu shortcut and, if you ask for it, a desktop shortcut.
+  3. Configures the SQL Server instance the application will use.
+  4. If you ask for it, creates the TallerMecanicoDB database with sample data.
+     If that database already exists, it is left as it is: setup never deletes data.
+
+If you do not have SQL Server yet, you can still install the application and create the
+database later. The Installation manual explains how.
