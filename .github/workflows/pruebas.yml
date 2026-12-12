@@ -1,0 +1,60 @@
+# Integración continua: en cada push y en cada pull request hacia main, GitHub compila la
+# solución y ejecuta las 99 pruebas automatizadas (unitarias y de integración con SQL Server
+# LocalDB). Los reportes de resultados y de cobertura quedan como artefacto de la ejecución.
+name: Pruebas automatizadas
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Compilar y probar
+    # Imagen con Visual Studio 2022, que incluye SQL Server LocalDB para las pruebas de integración.
+    runs-on: windows-2025
+    timeout-minutes: 20
+
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET (versión de global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Iniciar SQL Server LocalDB
+        shell: pwsh
+        run: |
+          $localdb = Get-Command SqlLocalDB.exe -ErrorAction SilentlyContinue
+          if (-not $localdb) {
+            $localdb = Get-ChildItem 'C:\Program Files\Microsoft SQL Server\*\Tools\Binn\SqlLocalDB.exe' | Sort-Object FullName -Descending | Select-Object -First 1
+          }
+          if (-not $localdb) { throw 'SQL Server LocalDB no está instalado en el runner.' }
+          $exe = if ($localdb.Source) { $localdb.Source } else { $localdb.FullName }
+          & $exe create MSSQLLocalDB -s 2>$null
+          & $exe start MSSQLLocalDB
+          & $exe info MSSQLLocalDB
+
+      - name: Compilar la solución
+        run: dotnet build TallerMecanico.sln -c Release --nologo
+
+      - name: Ejecutar las pruebas y medir la cobertura
+        shell: pwsh
+        run: ./tests/ejecutar-pruebas.ps1 -Configuracion Release
+
+      - name: Guardar los reportes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-de-pruebas
+          path: |
+            TestResults/resultados.trx
+            TestResults/resultados.html
+            TestResults/cobertura/
+          retention-days: 30

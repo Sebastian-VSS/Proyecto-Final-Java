@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Configuración de la medición de cobertura (coverlet) para dotnet test.
+  Se usa desde tests/ejecutar-pruebas.ps1 y desde el flujo de GitHub Actions.
+-->
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat Code Coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+          <!-- Solo se mide el código del sistema, no el de las pruebas. -->
+          <Include>[TallerMecanico.Domain]*,[TallerMecanico.Data]*,[TallerMecanico.Services]*</Include>
+          <!-- Código generado por el compilador (expresiones regulares, registros). -->
+          <ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute</ExcludeByAttribute>
+          <SkipAutoProps>true</SkipAutoProps>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

@@ -1,5 +1,7 @@
 # Sistema de Gestión para Taller Mecánico
 
+[![Pruebas automatizadas](https://github.com/Sebastian-VSS/Proyecto-Final-Java/actions/workflows/pruebas.yml/badge.svg)](https://github.com/Sebastian-VSS/Proyecto-Final-Java/actions/workflows/pruebas.yml)
+
 Aplicación de escritorio en **C# / Windows Forms** con **SQL Server** para administrar un taller mecánico: clientes y vehículos, agenda de órdenes de servicio por técnico, catálogo de servicios y refacciones, cálculo automático de costos, reportes y corte de caja. Funciona en español e inglés, y el idioma se cambia en tiempo real.
 
 ![Tablero de órdenes](docs/img/01-tablero.png)
@@ -31,7 +33,12 @@ dotnet run --project src\TallerMecanico.UI
 
 # 3. Ejecutar las pruebas (unitarias y de integración con LocalDB)
 dotnet test TallerMecanico.sln
+
+# 4. Pruebas con reporte HTML de resultados y de cobertura (en TestResults\)
+powershell -ExecutionPolicy Bypass -File tests\ejecutar-pruebas.ps1 -Abrir
 ```
+
+GitHub Actions ejecuta las mismas pruebas en cada push y en cada pull request ([`.github/workflows/pruebas.yml`](.github/workflows/pruebas.yml)).
 
 En Visual Studio 2026, abra `TallerMecanico.sln`, establezca **TallerMecanico.UI** como proyecto de inicio y presione **F5**.
 
