@@ -69,6 +69,7 @@ Este manual describe cómo está construido el sistema, para que otro desarrolla
 | SQL Server | SQL Server Express (instancia `.\SQLEXPRESS`) o cualquier edición compatible |
 | SQL Server LocalDB | Solo para ejecutar las pruebas de integración (se instala con Visual Studio) |
 | IDE (opcional) | Visual Studio 2026 (versión 18) con la carga de trabajo "Desarrollo de escritorio de .NET" |
+| Inno Setup (opcional) | 6.x, solo para generar el instalador (punto 2.6) |
 
 ### 2.2 Crear la base de datos
 
@@ -115,6 +116,16 @@ Las pruebas de integración crean su propia base `TallerMecanicoDB_Tests` en Loc
 $env:TALLER_TEST_SERVER = '.\SQLEXPRESS'; dotnet test TallerMecanico.sln
 ```
 
+### 2.6 Generar el instalador
+
+El instalador para usuarios finales se genera con Inno Setup a partir de la carpeta `installer/`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File installer\construir-instalador.ps1
+```
+
+El script publica la aplicación autocontenida para Windows x64 (incluye .NET), compila `installer\TallerMecanico.iss` y deja en `installer\Output` el instalador `TallerMecanico-Setup-<versión>.exe` y el .ZIP de entrega. La versión sale de la propiedad `<Version>` del proyecto de la interfaz. El funcionamiento del instalador (detección de SQL Server, configuración de la cadena de conexión y creación de la base de datos) se describe en el [Manual de instalación](manual-instalacion.md), sección 11.
+
 ---
 
 ## 3. Estructura de la solución
@@ -129,6 +140,7 @@ Proyecto-Final-Java/
 ├── samples/
 │   └── catalogo_refacciones.csv  Archivo CSV de ejemplo (incluye errores a propósito)
 ├── docs/                         Esta documentación
+├── installer/                    Instalador (Inno Setup) y script que crea la base de datos
 ├── src/
 │   ├── TallerMecanico.Domain/    Entidades, enumeraciones, objetos de valor, contratos
 │   ├── TallerMecanico.Data/      Repositorios ADO.NET para SQL Server
@@ -143,7 +155,7 @@ Proyecto-Final-Java/
 | `TallerMecanico.Domain` | Biblioteca | — | `Common/`, `Entities/`, `Enums/`, `ValueObjects/`, `Abstractions/` (interfaces de repositorio), `Validation/`, `Settings/`, `Import/` |
 | `TallerMecanico.Data` | Biblioteca | Domain | `SqlConnectionFactory`, `SqlHelpers`, `Repositories/` |
 | `TallerMecanico.Services` | Biblioteca | Domain | `Business/`, `Pricing/`, `Scheduling/`, `Csv/`, `Settings/` |
-| `TallerMecanico.UI` | Ejecutable WinForms (`TallerMecanico.exe`) | Domain, Data, Services | `Forms/`, `Infrastructure/`, `Resources/` (textos en español e inglés), `appsettings.json` |
+| `TallerMecanico.UI` | Ejecutable WinForms (`TallerMecanico.exe`) | Domain, Data, Services | `Forms/`, `Infrastructure/`, `Resources/` (textos en español e inglés e ícono de la aplicación), `appsettings.json` |
 | `TallerMecanico.Tests` | Pruebas xUnit | Todos los anteriores | `Unit/`, `Integration/` |
 
 ---
