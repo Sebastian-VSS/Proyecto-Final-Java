@@ -480,3 +480,7 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Instalador: publicación temporal y archivos generados (Setup.exe y .ZIP)
+installer/publish/
+installer/Output/

@@ -39,7 +39,7 @@ El sistema funciona en español y en inglés, y se puede cambiar de idioma en cu
 
 ## 2. Inicio del sistema
 
-1. Abra **TallerMecanico.exe** (o, en Visual Studio, presione **F5**).
+1. Abra el sistema desde el menú Inicio → **Taller Mecánico** o desde el acceso directo del escritorio. Si todavía no está instalado, siga el [Manual de instalación](manual-instalacion.md). Si trabaja con el código fuente, presione **F5** en Visual Studio.
 2. Se abre el **Tablero de órdenes**, que es la pantalla principal.
 3. Si el sistema no logra conectarse a la base de datos, muestra un aviso y le ofrece abrir la **Configuración** para revisar la conexión (vea la sección 9).
 

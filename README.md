@@ -13,7 +13,11 @@ Aplicación de escritorio en **C# / Windows Forms** con **SQL Server** para admi
 - **Reportes:** órdenes cerradas y corte de caja del día, exportables a CSV.
 - **Configuración** en `appsettings.json`, editable desde la aplicación.
 
-## Inicio rápido
+## Instalación
+
+Para usar el sistema sin compilarlo, ejecute el instalador `TallerMecanico-Setup-1.0.0.exe`: incluye .NET, detecta SQL Server y puede crear la base de datos con datos de ejemplo. Los pasos están en el [Manual de instalación](docs/manual-instalacion.md). El instalador se genera con `installer\construir-instalador.ps1` (requiere [Inno Setup 6](https://jrsoftware.org/isinfo.php)).
+
+## Inicio rápido (desde el código fuente)
 
 Requisitos: Windows, [.NET SDK 10.0.400](https://dotnet.microsoft.com/download) o posterior y SQL Server Express.
 
@@ -35,10 +39,11 @@ En Visual Studio 2026, abra `TallerMecanico.sln`, establezca **TallerMecanico.UI
 
 | Documento | Contenido |
 |---|---|
+| [Manual de instalación](docs/manual-instalacion.md) | Requisitos, instalación de SQL Server Express, uso del instalador, creación de la base de datos, desinstalación y solución de problemas. |
 | [Manual técnico](docs/manual-tecnico.md) | Arquitectura por capas, POO, base de datos, retos lógicos, archivos JSON/CSV, eventos, pruebas y convenciones. |
 | [Manual de usuario](docs/manual-usuario.md) | Uso de cada pantalla paso a paso, atajos de teclado y solución de problemas. |
 
-Las versiones en Word de ambos manuales están en la carpeta [`docs/`](docs/).
+Las versiones en Word están en la carpeta [`docs/`](docs/): el manual de usuario, el manual técnico y el *Manual de instalación y descripción técnica*, que reúne el manual de instalación y el técnico en un solo documento.
 
 ## Estructura
 
@@ -49,6 +54,7 @@ src/TallerMecanico.Services/  Reglas de negocio, retos lógicos, CSV y JSON
 src/TallerMecanico.UI/        Aplicación Windows Forms
 tests/TallerMecanico.Tests/   99 pruebas xUnit (unitarias e integración)
 database/                     Script de la base de datos
+installer/                    Instalador (Inno Setup) y creación de la base de datos
 samples/                      CSV de ejemplo para la importación
 docs/                         Manuales
 ```

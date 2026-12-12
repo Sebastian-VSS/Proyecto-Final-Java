@@ -10,6 +10,13 @@
     <!-- Recursos en español como idioma neutro; el inglés se compila como ensamblado satélite "en". -->
     <NeutralLanguage>es</NeutralLanguage>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Datos que muestran las propiedades del ejecutable, el instalador y "Acerca de". -->
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>Sistema de Gestión para Taller Mecánico</Product>
+    <AssemblyTitle>Taller Mecánico</AssemblyTitle>
+    <Company>Sebastian, Samuel y Valeria</Company>
+    <Copyright>© 2026 Sebastian, Samuel y Valeria</Copyright>
   </PropertyGroup>
 
   <ItemGroup>
@@ -31,6 +38,11 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Strings.resx</DependentUpon>
     </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- El mismo ícono del ejecutable, para las ventanas (UiTheme.AppIcon). -->
+    <EmbeddedResource Include="Resources\app.ico" LogicalName="TallerMecanico.UI.app.ico" />
   </ItemGroup>
 
   <ItemGroup>

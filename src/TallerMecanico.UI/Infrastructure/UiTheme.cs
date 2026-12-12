@@ -28,6 +28,18 @@ public static class UiTheme
     public static readonly Color Danger = Color.FromArgb(176, 42, 55);
 
     /// <summary>
+    /// Ícono de la aplicación (el mismo del ejecutable), incrustado como recurso para que cada
+    /// ventana use el tamaño adecuado en la barra de título y en la barra de tareas.
+    /// </summary>
+    public static readonly Icon? AppIcon = LoadAppIcon();
+
+    private static Icon? LoadAppIcon()
+    {
+        using Stream? stream = typeof(UiTheme).Assembly.GetManifestResourceStream("TallerMecanico.UI.app.ico");
+        return stream is null ? null : new Icon(stream);
+    }
+
+    /// <summary>
     /// Color de fondo de una fila según la urgencia de la orden.
     /// </summary>
     /// <param name="urgency">Urgencia calculada.</param>
