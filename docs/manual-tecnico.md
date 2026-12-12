@@ -53,7 +53,8 @@ Este manual describe cómo está construido el sistema, para que otro desarrolla
 | Base de datos | Microsoft SQL Server (Express o LocalDB) |
 | Acceso a datos | ADO.NET con `Microsoft.Data.SqlClient` 8.0.0 |
 | Configuración | JSON (`System.Text.Json`) |
-| Pruebas | xUnit 2.9.3 |
+| Pruebas | xUnit 2.9.3; cobertura con coverlet y ReportGenerator |
+| Integración continua | GitHub Actions |
 | Control de versiones | Git y GitHub |
 
 ---
@@ -116,6 +117,14 @@ Las pruebas de integración crean su propia base `TallerMecanicoDB_Tests` en Loc
 $env:TALLER_TEST_SERVER = '.\SQLEXPRESS'; dotnet test TallerMecanico.sln
 ```
 
+Para obtener además los reportes HTML de resultados y de cobertura (carpeta `TestResults`), se usa el script de pruebas:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests\ejecutar-pruebas.ps1 -Abrir
+```
+
+GitHub Actions ejecuta el mismo script en cada *push* y en cada *pull request* (`.github/workflows/pruebas.yml`).
+
 ### 2.6 Generar el instalador
 
 El instalador para usuarios finales se genera con Inno Setup a partir de la carpeta `installer/`:
@@ -132,9 +141,11 @@ El script publica la aplicación autocontenida para Windows x64 (incluye .NET), 
 
 ```text
 Proyecto-Final-Java/
+├── .github/workflows/            Integración continua (GitHub Actions)
 ├── TallerMecanico.sln            Solución de Visual Studio
 ├── Directory.Build.props         Configuración común (nullable, documentación XML, versión)
 ├── global.json                   Versión del SDK de .NET
+├── dotnet-tools.json             Herramientas locales de .NET (ReportGenerator)
 ├── database/
 │   └── TallerMecanicoDB.sql      Creación de la base de datos y datos de prueba
 ├── samples/
@@ -147,6 +158,8 @@ Proyecto-Final-Java/
 │   ├── TallerMecanico.Services/  Reglas de negocio, retos lógicos, CSV y JSON
 │   └── TallerMecanico.UI/        Aplicación Windows Forms
 └── tests/
+    ├── ejecutar-pruebas.ps1      Ejecuta las pruebas y genera los reportes
+    ├── cobertura.runsettings     Configuración de la medición de cobertura
     └── TallerMecanico.Tests/     Pruebas unitarias y de integración (xUnit)
 ```
 
@@ -524,6 +537,8 @@ Proyecto `tests/TallerMecanico.Tests` con xUnit: **99 casos, todos aprobados**.
 | Integración | `CsvFileIntegrationTests` | 1 | El CSV de ejemplo incluido produce filas válidas y bitácora |
 
 `DatabaseFixture` crea la base `TallerMecanicoDB_Tests` con el mismo script de producción, así que las pruebas también validan el script `.sql`.
+
+**Automatización y cobertura.** El script `tests/ejecutar-pruebas.ps1` ejecuta las pruebas, genera los reportes de resultados (TRX y HTML) y mide la cobertura con coverlet; ReportGenerator la convierte en un reporte HTML. La cobertura de las capas de dominio, datos y servicios es de 92.1 % de líneas, 82.7 % de ramas y 85 % de métodos. El flujo `.github/workflows/pruebas.yml` ejecuta el mismo script en GitHub Actions (Windows Server 2025 con LocalDB) en cada *push* y *pull request*, y guarda los reportes como artefacto. La evidencia completa está en el documento *Evidencia de pruebas automatizadas* ([`evidencia-pruebas.md`](evidencia-pruebas.md)).
 
 ---
 

@@ -49,8 +49,9 @@ En Visual Studio 2026, abra `TallerMecanico.sln`, establezca **TallerMecanico.UI
 | [Manual de instalación](docs/manual-instalacion.md) | Requisitos, instalación de SQL Server Express, uso del instalador, creación de la base de datos, desinstalación y solución de problemas. |
 | [Manual técnico](docs/manual-tecnico.md) | Arquitectura por capas, POO, base de datos, retos lógicos, archivos JSON/CSV, eventos, pruebas y convenciones. |
 | [Manual de usuario](docs/manual-usuario.md) | Uso de cada pantalla paso a paso, atajos de teclado y solución de problemas. |
+| [Evidencia de pruebas automatizadas](docs/evidencia-pruebas.md) | Cómo se automatizaron las pruebas, reportes de resultados y cobertura, y ejecuciones en GitHub Actions. |
 
-Las versiones en Word están en la carpeta [`docs/`](docs/): el manual de usuario, el manual técnico y el *Manual de instalación y descripción técnica*, que reúne el manual de instalación y el técnico en un solo documento.
+Las versiones en Word están en la carpeta [`docs/`](docs/): el manual de usuario, el manual técnico, la evidencia de pruebas automatizadas y el *Manual de instalación y descripción técnica*, que reúne el manual de instalación y el técnico en un solo documento.
 
 ## Estructura
 
@@ -60,6 +61,8 @@ src/TallerMecanico.Data/      Repositorios ADO.NET (SQL Server)
 src/TallerMecanico.Services/  Reglas de negocio, retos lógicos, CSV y JSON
 src/TallerMecanico.UI/        Aplicación Windows Forms
 tests/TallerMecanico.Tests/   99 pruebas xUnit (unitarias e integración)
+tests/ejecutar-pruebas.ps1    Pruebas con reportes de resultados y cobertura
+.github/workflows/            Integración continua (GitHub Actions)
 database/                     Script de la base de datos
 installer/                    Instalador (Inno Setup) y creación de la base de datos
 samples/                      CSV de ejemplo para la importación
