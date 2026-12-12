@@ -1,5 +1,7 @@
 # Sistema de Gestión para Taller Mecánico
 
+[![Pruebas automatizadas](https://github.com/Sebastian-VSS/Proyecto-Final-Java/actions/workflows/pruebas.yml/badge.svg)](https://github.com/Sebastian-VSS/Proyecto-Final-Java/actions/workflows/pruebas.yml)
+
 Aplicación de escritorio en **C# / Windows Forms** con **SQL Server** para administrar un taller mecánico: clientes y vehículos, agenda de órdenes de servicio por técnico, catálogo de servicios y refacciones, cálculo automático de costos, reportes y corte de caja. Funciona en español e inglés, y el idioma se cambia en tiempo real.
 
 ![Tablero de órdenes](docs/img/01-tablero.png)
@@ -31,7 +33,12 @@ dotnet run --project src\TallerMecanico.UI
 
 # 3. Ejecutar las pruebas (unitarias y de integración con LocalDB)
 dotnet test TallerMecanico.sln
+
+# 4. Pruebas con reporte HTML de resultados y de cobertura (en TestResults\)
+powershell -ExecutionPolicy Bypass -File tests\ejecutar-pruebas.ps1 -Abrir
 ```
+
+GitHub Actions ejecuta las mismas pruebas en cada push y en cada pull request ([`.github/workflows/pruebas.yml`](.github/workflows/pruebas.yml)).
 
 En Visual Studio 2026, abra `TallerMecanico.sln`, establezca **TallerMecanico.UI** como proyecto de inicio y presione **F5**.
 
@@ -42,8 +49,9 @@ En Visual Studio 2026, abra `TallerMecanico.sln`, establezca **TallerMecanico.UI
 | [Manual de instalación](docs/manual-instalacion.md) | Requisitos, instalación de SQL Server Express, uso del instalador, creación de la base de datos, desinstalación y solución de problemas. |
 | [Manual técnico](docs/manual-tecnico.md) | Arquitectura por capas, POO, base de datos, retos lógicos, archivos JSON/CSV, eventos, pruebas y convenciones. |
 | [Manual de usuario](docs/manual-usuario.md) | Uso de cada pantalla paso a paso, atajos de teclado y solución de problemas. |
+| [Evidencia de pruebas automatizadas](docs/evidencia-pruebas.md) | Cómo se automatizaron las pruebas, reportes de resultados y cobertura, y ejecuciones en GitHub Actions. |
 
-Las versiones en Word están en la carpeta [`docs/`](docs/): el manual de usuario, el manual técnico y el *Manual de instalación y descripción técnica*, que reúne el manual de instalación y el técnico en un solo documento.
+Las versiones en Word están en la carpeta [`docs/`](docs/): el manual de usuario, el manual técnico, la evidencia de pruebas automatizadas y el *Manual de instalación y descripción técnica*, que reúne el manual de instalación y el técnico en un solo documento.
 
 ## Estructura
 
@@ -53,6 +61,8 @@ src/TallerMecanico.Data/      Repositorios ADO.NET (SQL Server)
 src/TallerMecanico.Services/  Reglas de negocio, retos lógicos, CSV y JSON
 src/TallerMecanico.UI/        Aplicación Windows Forms
 tests/TallerMecanico.Tests/   99 pruebas xUnit (unitarias e integración)
+tests/ejecutar-pruebas.ps1    Pruebas con reportes de resultados y cobertura
+.github/workflows/            Integración continua (GitHub Actions)
 database/                     Script de la base de datos
 installer/                    Instalador (Inno Setup) y creación de la base de datos
 samples/                      CSV de ejemplo para la importación
