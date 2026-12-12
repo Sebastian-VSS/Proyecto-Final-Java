@@ -11,7 +11,9 @@ namespace TallerMecanico.Services.Business;
 /// </summary>
 public sealed class CatalogService
 {
+    /// <summary>Repositorio del catálogo.</summary>
     private readonly ICatalogRepository _catalogRepository;
+    /// <summary>Revisa y reconcilia los archivos CSV antes de importarlos (reto 2).</summary>
     private readonly CatalogCsvAuditor _auditor = new();
 
     /// <summary>

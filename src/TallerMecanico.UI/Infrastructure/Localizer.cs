@@ -11,9 +11,11 @@ namespace TallerMecanico.UI.Infrastructure;
 /// </summary>
 public static class Localizer
 {
+    /// <summary>Textos traducidos: Strings.resx (español) y Strings.en.resx (inglés).</summary>
     private static readonly ResourceManager _resources =
         new("TallerMecanico.UI.Resources.Strings", typeof(Localizer).Assembly);
 
+    /// <summary>Cultura que se usa para fechas y moneda en cada idioma.</summary>
     private static readonly Dictionary<string, string> _cultureByLanguage = new()
     {
         ["es"] = "es-MX",

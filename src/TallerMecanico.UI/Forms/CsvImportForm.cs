@@ -11,7 +11,9 @@ namespace TallerMecanico.UI.Forms;
 /// </summary>
 public partial class CsvImportForm : LocalizedForm
 {
+    /// <summary>Servicios de la aplicación: repositorios, reglas de negocio y configuración.</summary>
     private readonly AppServices _services;
+    /// <summary>Resultado de la auditoría del archivo elegido; <c>null</c> si aún no se elige uno.</summary>
     private CsvAuditResult? _audit;
 
     /// <summary>

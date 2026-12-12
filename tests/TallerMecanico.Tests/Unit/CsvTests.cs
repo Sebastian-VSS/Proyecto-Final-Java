@@ -11,6 +11,7 @@ namespace TallerMecanico.Tests.Unit;
 /// </summary>
 public class CsvTests
 {
+    /// <summary>El precio se interpreta bien en los formatos más comunes.</summary>
     [Theory]
     [InlineData("185", 185.00)]
     [InlineData("$1,250.50", 1250.50)]
@@ -24,6 +25,7 @@ public class CsvTests
         Assert.Equal((decimal)expected, value);
     }
 
+    /// <summary>Los precios inválidos se rechazan.</summary>
     [Theory]
     [InlineData("")]
     [InlineData("abc")]
@@ -33,6 +35,7 @@ public class CsvTests
         Assert.False(CsvSanitizer.TryParsePrice(raw, out _));
     }
 
+    /// <summary>La limpieza de texto quita caracteres de control e invisibles.</summary>
     [Fact]
     public void CleanText_RemovesControlAndInvisibleCharacters()
     {
@@ -41,6 +44,7 @@ public class CsvTests
         Assert.Equal("Filtro de aceite", CsvSanitizer.CleanText(dirty));
     }
 
+    /// <summary>El tipo de concepto se acepta en español y en inglés.</summary>
     [Theory]
     [InlineData("Refacción", CatalogItemType.Part)]
     [InlineData("part", CatalogItemType.Part)]
@@ -53,6 +57,7 @@ public class CsvTests
         Assert.Equal(expected, type);
     }
 
+    /// <summary>La separación de campos respeta delimitadores entre comillas y comillas escapadas.</summary>
     [Fact]
     public void Split_RespectsQuotedDelimitersAndEscapedQuotes()
     {
@@ -62,6 +67,7 @@ public class CsvTests
         Assert.Equal(["A1", "Balata 12\", delantera", "2", "100"], fields);
     }
 
+    /// <summary>La auditoría sigue después de una fila dañada y registra su número de línea.</summary>
     [Fact]
     public void Audit_ContinuesAfterCorruptRows_AndLogsLineNumbers()
     {
@@ -90,6 +96,7 @@ public class CsvTests
         Assert.Equal(5, result.ErrorCount);
     }
 
+    /// <summary>Con códigos duplicados gana la última aparición y queda en la bitácora.</summary>
     [Fact]
     public void Audit_DuplicateCodes_LastOccurrenceWinsAndIsLogged()
     {
@@ -109,6 +116,7 @@ public class CsvTests
         Assert.Equal(("Csv_DuplicateCode", 4), (duplicate.MessageKey, duplicate.LineNumber));
     }
 
+    /// <summary>Se detectan el punto y coma como delimitador y un encabezado con las columnas en otro orden.</summary>
     [Fact]
     public void Audit_SemicolonDelimiterAndReorderedHeader_AreDetected()
     {
@@ -123,6 +131,7 @@ public class CsvTests
         Assert.Equal(("KIT-01", 1250.50m, "Kit de clutch"), (row.Code, row.UnitPrice, row.Description));
     }
 
+    /// <summary>Un archivo vacío se reporta como error.</summary>
     [Fact]
     public void Audit_EmptyFile_ReportsError()
     {
@@ -132,6 +141,7 @@ public class CsvTests
         Assert.Contains(result.Log, e => e.MessageKey == "Csv_Empty");
     }
 
+    /// <summary>La reconciliación decide si cada concepto es nuevo, se actualiza o no cambia.</summary>
     [Fact]
     public void Reconcile_DecidesInsertUpdateOrNoChange()
     {
@@ -153,6 +163,7 @@ public class CsvTests
         Assert.Equal(20m, result[1].CurrentPrice);
     }
 
+    /// <summary>Al exportar se siguen las reglas de RFC 4180 y se bloquea la inyección de fórmulas.</summary>
     [Theory]
     [InlineData("simple", "simple")]
     [InlineData("con, coma", "\"con, coma\"")]
@@ -164,6 +175,7 @@ public class CsvTests
         Assert.Equal(expected, CsvExportService.Escape(value));
     }
 
+    /// <summary>El corte de caja exportado agrega un renglón de totales.</summary>
     [Fact]
     public void WriteCashCut_AddsTotalsRow()
     {

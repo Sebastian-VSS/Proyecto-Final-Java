@@ -10,6 +10,7 @@ namespace TallerMecanico.Tests.Unit;
 /// </summary>
 public class ScheduleValidatorTests
 {
+    /// <summary>Agenda de ejemplo: citas de 9:00 a 10:00, de 12:00 a 13:30 y de 15:00 a 17:00.</summary>
     private static readonly ScheduledSlot[] _booked =
     [
         new(1, new TimeSlot(At(9), At(10))),
@@ -17,12 +18,14 @@ public class ScheduleValidatorTests
         new(3, new TimeSlot(At(15), At(17)))
     ];
 
+    /// <summary>Con la agenda vacía no hay conflicto.</summary>
     [Fact]
     public void FindConflict_EmptyAgenda_ReturnsNull()
     {
         Assert.Null(ScheduleValidator.FindConflict(new TimeSlot(At(9), At(10)), []));
     }
 
+    /// <summary>Un horario libre no tiene conflicto, aunque toque el extremo de otra cita.</summary>
     [Theory]
     [InlineData(10, 0, 12, 0)]   // Hueco exacto entre la cita 1 y la 2 (los extremos se tocan).
     [InlineData(8, 0, 9, 0)]     // Termina justo cuando inicia la cita 1.
@@ -35,6 +38,7 @@ public class ScheduleValidatorTests
         Assert.Null(ScheduleValidator.FindConflict(candidate, _booked));
     }
 
+    /// <summary>Un horario que se encima devuelve la orden con la que choca.</summary>
     [Theory]
     [InlineData(8, 30, 9, 30, 1)]    // Traslapa el inicio de la cita 1.
     [InlineData(9, 45, 10, 30, 1)]   // Traslapa el final de la cita 1.
@@ -52,6 +56,7 @@ public class ScheduleValidatorTests
         Assert.Equal(expectedOrderId, conflict.ServiceOrderId);
     }
 
+    /// <summary>El conflicto se detecta aunque la agenda venga desordenada.</summary>
     [Fact]
     public void FindConflict_UnsortedInput_StillDetectsConflict()
     {
@@ -62,6 +67,7 @@ public class ScheduleValidatorTests
         Assert.Equal(2, conflict?.ServiceOrderId);
     }
 
+    /// <summary>Si el horario cubre varias citas, devuelve la más temprana.</summary>
     [Fact]
     public void FindConflict_SpanningSeveralBookings_ReturnsEarliest()
     {
@@ -71,12 +77,14 @@ public class ScheduleValidatorTests
         Assert.Equal(3, ScheduleValidator.FindAllConflicts(new TimeSlot(At(8), At(18)), _booked).Count);
     }
 
+    /// <summary>Un horario que termina antes de empezar lanza una excepción.</summary>
     [Fact]
     public void FindConflict_InvalidCandidate_Throws()
     {
         Assert.Throws<ArgumentException>(() => ScheduleValidator.FindConflict(new TimeSlot(At(11), At(10)), _booked));
     }
 
+    /// <summary>Un servicio estándar fuera del horario de apertura da error.</summary>
     [Fact]
     public void ValidateBusinessRules_StandardOutsideHours_ReturnsError()
     {
@@ -86,6 +94,7 @@ public class ScheduleValidatorTests
         Assert.Contains(result.Errors, e => e.MessageKey == "Schedule_OutsideHours");
     }
 
+    /// <summary>Un servicio Express sí puede quedar fuera del horario.</summary>
     [Fact]
     public void ValidateBusinessRules_ExpressOutsideHours_IsAllowed()
     {
@@ -95,6 +104,7 @@ public class ScheduleValidatorTests
         Assert.True(result.IsValid);
     }
 
+    /// <summary>Una orden nueva no puede agendarse en el pasado.</summary>
     [Fact]
     public void ValidateBusinessRules_NewOrderInThePast_ReturnsError()
     {
@@ -104,6 +114,7 @@ public class ScheduleValidatorTests
         Assert.Contains(result.Errors, e => e.MessageKey == "Schedule_InPast");
     }
 
+    /// <summary>Un fin anterior al inicio da error.</summary>
     [Fact]
     public void ValidateBusinessRules_EndBeforeStart_ReturnsError()
     {

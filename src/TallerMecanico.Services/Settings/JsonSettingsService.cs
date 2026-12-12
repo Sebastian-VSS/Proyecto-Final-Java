@@ -39,6 +39,7 @@ public sealed class JsonSettingsService : ISettingsService
     /// <summary>Nombre del archivo de configuración.</summary>
     public const string DefaultFileName = "appsettings.json";
 
+    /// <summary>Opciones de lectura y escritura del archivo JSON.</summary>
     private static readonly JsonSerializerOptions _jsonOptions = new()
     {
         WriteIndented = true,

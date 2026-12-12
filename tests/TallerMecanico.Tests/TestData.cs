@@ -12,8 +12,10 @@ internal static class TestData
     /// <summary>Lunes de referencia para que las pruebas no dependan de la fecha real.</summary>
     public static readonly DateTime Day = new(2026, 12, 7);
 
+    /// <summary>Devuelve el día de referencia a la hora indicada.</summary>
     public static DateTime At(int hour, int minute = 0) => Day.AddHours(hour).AddMinutes(minute);
 
+    /// <summary>Configuración con valores fijos, independiente del appsettings.json real.</summary>
     public static AppSettings Settings() => new()
     {
         TaxRate = 0.16m,
@@ -31,6 +33,7 @@ internal static class TestData
         }
     };
 
+    /// <summary>Crea un renglón de mano de obra.</summary>
     public static ServiceOrderLine Labor(decimal price, decimal quantity = 1, int catalogId = 1) => new()
     {
         CatalogItemId = catalogId,
@@ -41,6 +44,7 @@ internal static class TestData
         Quantity = quantity
     };
 
+    /// <summary>Crea un renglón de refacción con la cantidad indicada.</summary>
     public static ServiceOrderLine Part(decimal price, decimal quantity, int catalogId = 100) => new()
     {
         CatalogItemId = catalogId,

@@ -11,11 +11,14 @@ namespace TallerMecanico.Tests.Unit;
 /// </summary>
 public class PricingTests
 {
+    /// <summary>Horario dentro del horario de apertura: de 10:00 a 12:00.</summary>
     private static readonly TimeSlot _inHours = new(At(10), At(12));
 
+    /// <summary>Calcula el costo con la estrategia del tipo de servicio indicado.</summary>
     private static CostBreakdown Calculate(ServiceType type, bool isMember, TimeSlot slot, params ServiceOrderLine[] lines) =>
         ServicePricingFactory.Create(type).Calculate(new PricingContext(lines, isMember, slot, Settings()));
 
+    /// <summary>La fábrica devuelve la estrategia correcta para cada tipo de servicio.</summary>
     [Theory]
     [InlineData(ServiceType.Standard, typeof(StandardServicePricing))]
     [InlineData(ServiceType.Express, typeof(ExpressServicePricing))]
@@ -28,6 +31,7 @@ public class PricingTests
         Assert.Equal(type, strategy.ServiceType);
     }
 
+    /// <summary>Servicio estándar sin descuentos: solo se suma el impuesto.</summary>
     [Fact]
     public void Standard_NoDiscounts_AddsOnlyTax()
     {
@@ -39,6 +43,7 @@ public class PricingTests
         Assert.Equal(1392m, cost.Total);
     }
 
+    /// <summary>El descuento por volumen usa el escalón más alto alcanzado.</summary>
     [Theory]
     [InlineData(4, 0)]       // No alcanza el primer escalón.
     [InlineData(5, 0.05)]    // Primer escalón exacto.
@@ -52,6 +57,7 @@ public class PricingTests
         Assert.Equal(expected, cost.DiscountAmount);
     }
 
+    /// <summary>El descuento por membresía se aplica después del descuento por volumen.</summary>
     [Fact]
     public void Standard_MemberDiscount_AppliesAfterVolumeDiscount()
     {
@@ -64,6 +70,7 @@ public class PricingTests
         Assert.Equal(Math.Round(1278m * 0.16m, 2), cost.TaxAmount);
     }
 
+    /// <summary>El descuento acumulado no pasa del tope configurado.</summary>
     [Fact]
     public void Standard_DiscountIsCappedAtMaxRate()
     {
@@ -78,6 +85,7 @@ public class PricingTests
         Assert.Contains(cost.Adjustments, a => a.RuleKey == ServicePricingStrategy.DiscountCapRule);
     }
 
+    /// <summary>Express en horario: solo se cobra el recargo por prioridad.</summary>
     [Fact]
     public void Express_InHours_AddsPrioritySurchargeOnly()
     {
@@ -88,6 +96,7 @@ public class PricingTests
         Assert.Equal(1450m, cost.Total); // (1000 + 250) × 1.16
     }
 
+    /// <summary>Express fuera de horario: se cobran los dos recargos.</summary>
     [Fact]
     public void Express_AfterHours_AddsBothSurcharges()
     {
@@ -96,6 +105,7 @@ public class PricingTests
         Assert.Equal(400m, cost.SurchargeAmount); // 25 % + 15 %
     }
 
+    /// <summary>Express no da descuento por volumen, pero sí por membresía.</summary>
     [Fact]
     public void Express_IgnoresVolumeDiscountButKeepsMembership()
     {
@@ -106,6 +116,7 @@ public class PricingTests
         Assert.Equal(500m, cost.SurchargeAmount);
     }
 
+    /// <summary>La garantía cubre la mano de obra y la mitad de las refacciones, sin tope de descuento.</summary>
     [Fact]
     public void Warranty_CoversLaborAndHalfOfParts_WithoutCap()
     {
@@ -117,12 +128,14 @@ public class PricingTests
         Assert.DoesNotContain(cost.Adjustments, a => a.RuleKey == "Rule_MemberDiscount");
     }
 
+    /// <summary>Una orden sin renglones da un desglose vacío.</summary>
     [Fact]
     public void NoLines_ReturnsEmptyBreakdown()
     {
         Assert.Equal(0m, Calculate(ServiceType.Standard, true, _inHours).Total);
     }
 
+    /// <summary>Polimorfismo: la misma orden da totales distintos según el tipo de servicio.</summary>
     [Fact]
     public void Polymorphism_SameOrderDifferentTypes_ProduceDifferentTotals()
     {

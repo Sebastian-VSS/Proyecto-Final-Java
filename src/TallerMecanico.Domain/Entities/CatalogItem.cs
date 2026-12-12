@@ -8,7 +8,9 @@ namespace TallerMecanico.Domain.Entities;
 /// </summary>
 public sealed class CatalogItem : EntityBase
 {
+    /// <summary>Valor interno de <see cref="Code"/>.</summary>
     private string _code = string.Empty;
+    /// <summary>Valor interno de <see cref="UnitPrice"/>.</summary>
     private decimal _unitPrice;
 
     /// <summary>

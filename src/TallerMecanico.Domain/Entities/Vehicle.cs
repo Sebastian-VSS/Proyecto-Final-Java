@@ -7,7 +7,9 @@ namespace TallerMecanico.Domain.Entities;
 /// </summary>
 public sealed class Vehicle : EntityBase
 {
+    /// <summary>Valor interno de <see cref="Plate"/>.</summary>
     private string _plate = string.Empty;
+    /// <summary>Valor interno de <see cref="Vin"/>.</summary>
     private string _vin = string.Empty;
 
     /// <summary>

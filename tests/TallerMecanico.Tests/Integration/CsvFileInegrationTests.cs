@@ -9,6 +9,7 @@ namespace TallerMecanico.Tests.Integration;
 [Trait("Category", "Integration")]
 public sealed class CsvFileIntegrationTests
 {
+    /// <summary>El CSV de ejemplo del proyecto produce filas válidas y una bitácora con sus errores intencionales.</summary>
     [Fact]
     public void SampleCsv_ShippedWithProject_ProducesRowsAndAuditLog()
     {

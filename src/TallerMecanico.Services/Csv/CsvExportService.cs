@@ -11,6 +11,7 @@ namespace TallerMecanico.Services.Csv;
 /// </summary>
 public sealed class CsvExportService
 {
+    /// <summary>Separador de campos de los archivos exportados.</summary>
     private const char Delimiter = ',';
 
     /// <summary>

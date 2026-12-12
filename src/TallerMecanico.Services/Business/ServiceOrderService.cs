@@ -24,9 +24,13 @@ public sealed class ServiceOrderEventArgs(ServiceOrder order) : EventArgs
 /// </summary>
 public sealed class ServiceOrderService
 {
+    /// <summary>Repositorio de órdenes de servicio.</summary>
     private readonly IServiceOrderRepository _orderRepository;
+    /// <summary>Repositorio de técnicos.</summary>
     private readonly ITechnicianRepository _technicianRepository;
+    /// <summary>Configuración vigente: horario, impuesto y reglas de cálculo.</summary>
     private readonly ISettingsService _settingsService;
+    /// <summary>Reloj inyectable que da la fecha y hora actual; las pruebas usan una fecha fija.</summary>
     private readonly Func<DateTime> _clock;
 
     /// <summary>

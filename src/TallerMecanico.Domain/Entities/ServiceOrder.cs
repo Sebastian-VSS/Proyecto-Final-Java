@@ -21,6 +21,7 @@ public sealed class ServiceOrder : EntityBase
         [OrderStatus.Cancelled] = []
     };
 
+    /// <summary>Renglones de la orden; solo cambian con <see cref="AddLine"/> y <see cref="RemoveLine"/>.</summary>
     private readonly List<ServiceOrderLine> _lines = [];
 
     /// <summary>Cliente que solicita el servicio.</summary>

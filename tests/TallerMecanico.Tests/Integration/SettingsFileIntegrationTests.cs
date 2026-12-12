@@ -11,10 +11,13 @@ namespace TallerMecanico.Tests.Integration;
 [Trait("Category", "Integration")]
 public sealed class SettingsFileIntegrationTests : IDisposable
 {
+    /// <summary>Carpeta temporal exclusiva de cada prueba.</summary>
     private readonly string _directory = Path.Combine(Path.GetTempPath(), "taller_tests_" + Guid.NewGuid().ToString("N"));
 
+    /// <summary>Ruta del appsettings.json dentro de la carpeta temporal.</summary>
     private string SettingsPath => Path.Combine(_directory, JsonSettingsService.DefaultFileName);
 
+    /// <summary>Borra la carpeta temporal al terminar la prueba.</summary>
     public void Dispose()
     {
         if (Directory.Exists(_directory))
@@ -23,6 +26,7 @@ public sealed class SettingsFileIntegrationTests : IDisposable
         }
     }
 
+    /// <summary>Si el archivo no existe, se crea con los valores predeterminados.</summary>
     [Fact]
     public void Load_MissingFile_CreatesItWithDefaults()
     {
@@ -35,6 +39,7 @@ public sealed class SettingsFileIntegrationTests : IDisposable
         Assert.Null(service.LastLoadError);
     }
 
+    /// <summary>Guardar y volver a leer conserva todos los valores y dispara el evento SettingsChanged.</summary>
     [Fact]
     public void Save_ThenLoad_RoundTripsAllValues_AndRaisesEvent()
     {
@@ -61,6 +66,7 @@ public sealed class SettingsFileIntegrationTests : IDisposable
         Assert.Contains("Ñandú", File.ReadAllText(SettingsPath, Encoding.UTF8)); // Acentos legibles en el JSON.
     }
 
+    /// <summary>Un archivo dañado se respalda y se usan los valores predeterminados.</summary>
     [Fact]
     public void Load_CorruptFile_BacksItUpAndUsesDefaults()
     {
@@ -75,6 +81,7 @@ public sealed class SettingsFileIntegrationTests : IDisposable
         Assert.Equal(new AppSettings().TaxRate, settings.TaxRate);
     }
 
+    /// <summary>Una configuración inválida no se guarda y el archivo queda intacto.</summary>
     [Fact]
     public void Save_InvalidSettings_ThrowsAndKeepsFileUntouched()
     {

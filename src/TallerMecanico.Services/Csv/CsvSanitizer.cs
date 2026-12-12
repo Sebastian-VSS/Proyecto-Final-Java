@@ -100,6 +100,8 @@ public static partial class CsvSanitizer
         }
         else if (lastComma >= 0)
         {
+            // Solo hay comas: una sola coma seguida de 1 o 2 dígitos es decimal ("1250,5");
+            // en otro caso son separadores de miles ("1,250" o "1,250,000").
             int decimals = text.Length - lastComma - 1;
             bool isDecimalComma = text.Count(c => c == ',') == 1 && decimals is 1 or 2;
             text = isDecimalComma ? text.Replace(',', '.') : text.Replace(",", string.Empty, StringComparison.Ordinal);
@@ -181,12 +183,15 @@ public static partial class CsvSanitizer
         return builder.ToString().Normalize(NormalizationForm.FormC);
     }
 
+    /// <summary>Dos o más espacios seguidos.</summary>
     [GeneratedRegex(@"\s{2,}")]
     private static partial Regex MultipleSpaces();
 
+    /// <summary>Cualquier carácter que no sea dígito, coma, punto o signo menos.</summary>
     [GeneratedRegex(@"[^0-9,.\-]")]
     private static partial Regex NonNumeric();
 
+    /// <summary>Código válido: de 2 a 20 caracteres en mayúsculas, dígitos, guion, guion bajo o punto, empezando por letra o dígito.</summary>
     [GeneratedRegex(@"^[A-Z0-9][A-Z0-9\-_.]{1,19}$")]
     private static partial Regex ValidCode();
 }

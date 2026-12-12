@@ -14,6 +14,7 @@ public sealed record ValidationError(string Field, string MessageKey, params obj
 /// </summary>
 public sealed class ValidationResult
 {
+    /// <summary>Errores acumulados por la validación.</summary>
     private readonly List<ValidationError> _errors = [];
 
     /// <summary>Errores encontrados.</summary>

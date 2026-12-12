@@ -10,11 +10,17 @@ namespace TallerMecanico.UI.Forms;
 /// </summary>
 public partial class CustomersForm : LocalizedForm
 {
+    /// <summary>Servicios de la aplicación: repositorios, reglas de negocio y configuración.</summary>
     private readonly AppServices _services;
+    /// <summary>Relaciona cada campo validado con su control, para marcar el error junto al control.</summary>
     private readonly Dictionary<string, Control> _fieldControls;
+    /// <summary>Cliente que se está editando.</summary>
     private Customer _current = new();
+    /// <summary>Indica que se están llenando los controles; evita marcar cambios.</summary>
     private bool _isBinding;
+    /// <summary>Indica si hay cambios sin guardar.</summary>
     private bool _isDirty;
+    /// <summary>Indica que se está restaurando la selección de la tabla; evita cargar otro cliente.</summary>
     private bool _restoringSelection;
 
     /// <summary>
@@ -42,6 +48,7 @@ public partial class CustomersForm : LocalizedForm
     /// <inheritdoc />
     protected override ToolTip? FormToolTip => ttpHelp;
 
+    /// <summary>Prepara un cliente vacío, carga la lista y pone el foco en la búsqueda.</summary>
     private async void CustomersForm_Load(object sender, EventArgs e)
     {
         BindCustomer(new Customer());
@@ -95,18 +102,21 @@ public partial class CustomersForm : LocalizedForm
     //  Búsqueda en tiempo real (con retardo para no consultar en cada tecla)
     // =====================================================================
 
+    /// <summary>Reinicia el temporizador: la búsqueda se hace cuando el usuario deja de escribir.</summary>
     private void txtSearch_TextChanged(object sender, EventArgs e)
     {
         tmrSearch.Stop();
         tmrSearch.Start();
     }
 
+    /// <summary>Busca cuando vence el temporizador.</summary>
     private async void tmrSearch_Tick(object sender, EventArgs e)
     {
         tmrSearch.Stop();
         await SearchAsync();
     }
 
+    /// <summary>Con Enter busca de inmediato, sin esperar al temporizador.</summary>
     private async void txtSearch_KeyDown(object sender, KeyEventArgs e)
     {
         if (e.KeyCode == Keys.Enter)
@@ -122,6 +132,7 @@ public partial class CustomersForm : LocalizedForm
         }
     }
 
+    /// <summary>Repite la búsqueda al mostrar u ocultar los clientes dados de baja.</summary>
     private async void chkIncludeInactive_CheckedChanged(object sender, EventArgs e) => await SearchAsync();
 
     /// <summary>Consulta clientes y conserva la selección.</summary>
@@ -220,6 +231,7 @@ public partial class CustomersForm : LocalizedForm
         CreatedAt = _current.CreatedAt
     };
 
+    /// <summary>Actualiza el título del recuadro de edición; agrega * si hay cambios sin guardar.</summary>
     private void UpdateEditTitle() =>
         grpCustomer.Text = _current.IsNew
             ? Localizer.T("Customer_NewTitle")
@@ -247,6 +259,7 @@ public partial class CustomersForm : LocalizedForm
         }
     }
 
+    /// <summary>Limpia el formulario para capturar un cliente nuevo; antes confirma si hay cambios sin guardar.</summary>
     private void btnNewCustomer_Click(object sender, EventArgs e)
     {
         if (_isDirty && !Dialogs.Confirm(this, "Msg_DiscardChanges"))
@@ -259,6 +272,7 @@ public partial class CustomersForm : LocalizedForm
         txtFullName.Focus();
     }
 
+    /// <summary>Guarda el cliente (Ctrl+S).</summary>
     private async void btnSaveCustomer_Click(object sender, EventArgs e) => await SaveAsync();
 
     /// <summary>Valida y guarda mediante el servicio; los errores se marcan junto a cada campo.</summary>
@@ -276,8 +290,10 @@ public partial class CustomersForm : LocalizedForm
         }
     }
 
+    /// <summary>Descarta los cambios y vuelve a mostrar los datos guardados.</summary>
     private void btnCancelEdit_Click(object sender, EventArgs e) => BindCustomer(_current);
 
+    /// <summary>Da de baja lógica al cliente y a sus vehículos, previa confirmación.</summary>
     private async void btnDeactivateCustomer_Click(object sender, EventArgs e)
     {
         if (_current.IsNew || !Dialogs.Confirm(this, "Msg_ConfirmDeactivateCustomer", _current.FullName))
@@ -297,6 +313,7 @@ public partial class CustomersForm : LocalizedForm
     //  Vehículos del cliente
     // =====================================================================
 
+    /// <summary>Carga los vehículos del cliente actual; un cliente nuevo aún no tiene.</summary>
     private async Task LoadVehiclesAsync()
     {
         if (_current.IsNew)
@@ -314,9 +331,11 @@ public partial class CustomersForm : LocalizedForm
         btnDeactivateVehicle.Enabled = hasVehicle;
     }
 
+    /// <summary>Abre el diálogo para registrar un vehículo del cliente actual.</summary>
     private async void btnAddVehicle_Click(object sender, EventArgs e) =>
         await EditVehicleAsync(new Vehicle { CustomerId = _current.Id });
 
+    /// <summary>Abre el vehículo seleccionado para editarlo.</summary>
     private async void btnEditVehicle_Click(object sender, EventArgs e)
     {
         if (dgvVehicles.CurrentRow?.DataBoundItem is Vehicle vehicle)
@@ -325,6 +344,7 @@ public partial class CustomersForm : LocalizedForm
         }
     }
 
+    /// <summary>Doble clic en un vehículo lo abre para editarlo.</summary>
     private async void dgvVehicles_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
     {
         if (e.RowIndex >= 0 && dgvVehicles.Rows[e.RowIndex].DataBoundItem is Vehicle vehicle)
@@ -344,6 +364,7 @@ public partial class CustomersForm : LocalizedForm
         }
     }
 
+    /// <summary>Da de baja lógica el vehículo seleccionado, previa confirmación.</summary>
     private async void btnDeactivateVehicle_Click(object sender, EventArgs e)
     {
         if (dgvVehicles.CurrentRow?.DataBoundItem is not Vehicle vehicle

@@ -6,7 +6,9 @@ namespace TallerMecanico.Domain.Common;
 /// </summary>
 public abstract class Person : EntityBase
 {
+    /// <summary>Valor interno de <see cref="FullName"/>.</summary>
     private string _fullName = string.Empty;
+    /// <summary>Valor interno de <see cref="Phone"/>.</summary>
     private string _phone = string.Empty;
 
     /// <summary>

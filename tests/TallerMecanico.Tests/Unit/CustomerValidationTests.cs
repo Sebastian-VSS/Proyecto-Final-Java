@@ -11,6 +11,7 @@ public class CustomerValidationTests
     /// <summary>Fecha fija para que la validación del año del vehículo no dependa del reloj.</summary>
     private static readonly DateTime Today = new(2026, 12, 7);
 
+    /// <summary>Un cliente con datos correctos pasa la validación.</summary>
     [Fact]
     public void Customer_ValidData_IsValid()
     {
@@ -20,6 +21,7 @@ public class CustomerValidationTests
         Assert.Equal("juan@correo.com", customer.Email); // Normalizado por la propiedad encapsulada.
     }
 
+    /// <summary>Cada dato inválido del cliente se reporta en su campo.</summary>
     [Theory]
     [InlineData("Jo", "5551234567", "", "FullName")]
     [InlineData("Juan Pérez", "555-123", "", "Phone")]
@@ -31,6 +33,7 @@ public class CustomerValidationTests
         Assert.Contains(CustomerService.Validate(customer).Errors, e => e.Field == field);
     }
 
+    /// <summary>Las placas se normalizan y se validan.</summary>
     [Fact]
     public void Vehicle_PlateIsNormalized_AndValidated()
     {
@@ -40,6 +43,7 @@ public class CustomerValidationTests
         Assert.True(CustomerService.Validate(vehicle, Today).IsValid);
     }
 
+    /// <summary>Cada dato inválido del vehículo se reporta en su campo.</summary>
     [Theory]
     [InlineData("AB", 2019, "", "Plate")]
     [InlineData("ABC1234", 1900, "", "Year")]

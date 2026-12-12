@@ -12,9 +12,11 @@ namespace TallerMecanico.Data.Repositories;
 /// </summary>
 public sealed class CatalogRepository : ICatalogRepository
 {
+    /// <summary>Columnas que leen todas las consultas del catálogo.</summary>
     private const string SelectColumns =
         "SELECT CatalogItemId, Code, Description, ItemType, UnitPrice, Stock, IsActive, UpdatedAt FROM dbo.CatalogItems";
 
+    /// <summary>Fábrica que crea las conexiones a SQL Server.</summary>
     private readonly SqlConnectionFactory _connectionFactory;
 
     /// <summary>

@@ -233,6 +233,7 @@ public sealed class WarrantyServicePricing : ServicePricingStrategy
 /// </summary>
 public static class ServicePricingFactory
 {
+    /// <summary>Una estrategia por tipo de servicio, indexada por <see cref="ServiceType"/>.</summary>
     private static readonly Dictionary<ServiceType, ServicePricingStrategy> _strategies =
         new ServicePricingStrategy[] { new StandardServicePricing(), new ExpressServicePricing(), new WarrantyServicePricing() }
             .ToDictionary(s => s.ServiceType);

@@ -26,12 +26,19 @@ public enum DashboardView
 /// </summary>
 public partial class MainForm : LocalizedForm
 {
+    /// <summary>Servicios de la aplicación: repositorios, reglas de negocio y configuración.</summary>
     private readonly AppServices _services;
+    /// <summary>Fuente de datos de la tabla; permite aplicar el filtro rápido sin volver a consultar.</summary>
     private readonly BindingSource _ordersSource = new();
+    /// <summary>Órdenes cargadas para la vista actual.</summary>
     private List<ServiceOrder> _orders = [];
+    /// <summary>Orden seleccionada en la tabla.</summary>
     private ServiceOrder? _selectedOrder;
+    /// <summary>Número de la última consulta del detalle; descarta respuestas que llegan después de cambiar la selección.</summary>
     private int _detailRequestVersion;
+    /// <summary>Evita que llenar el selector de idioma dispare un cambio de idioma.</summary>
     private bool _suppressLanguageEvent;
+    /// <summary>Evita que llenar el selector de vista vuelva a cargar las órdenes.</summary>
     private bool _suppressViewEvent;
 
     /// <summary>
@@ -210,6 +217,7 @@ public partial class MainForm : LocalizedForm
         ShowDetail(null);
     }
 
+    /// <summary>Cambia la vista del tablero y recarga las órdenes; el selector de día solo se activa en la agenda del día.</summary>
     private async void cmbView_SelectedIndexChanged(object sender, EventArgs e)
     {
         if (_suppressViewEvent)
@@ -224,6 +232,7 @@ public partial class MainForm : LocalizedForm
         }
     }
 
+    /// <summary>Recarga la agenda al elegir otro día.</summary>
     private async void dtpDay_ValueChanged(object sender, EventArgs e)
     {
         if (Visible && dtpDay.Enabled)
@@ -232,8 +241,10 @@ public partial class MainForm : LocalizedForm
         }
     }
 
+    /// <summary>Aplica el filtro rápido mientras se escribe.</summary>
     private void txtQuickFilter_TextChanged(object sender, EventArgs e) => ApplyQuickFilter();
 
+    /// <summary>Vuelve a consultar las órdenes (F5).</summary>
     private async void tsbRefresh_Click(object sender, EventArgs e) => await LoadOrdersAsync();
 
     // =====================================================================
@@ -298,6 +309,7 @@ public partial class MainForm : LocalizedForm
         }
     }
 
+    /// <summary>Doble clic en una orden la abre para editarla.</summary>
     private async void dgvOrders_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
     {
         if (e.RowIndex >= 0)
@@ -316,6 +328,7 @@ public partial class MainForm : LocalizedForm
         }
     }
 
+    /// <summary>Da formato de moneda al importe de los renglones del detalle.</summary>
     private void dgvDetailLines_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
     {
         if (e.ColumnIndex == colLineTotal.Index && e.Value is decimal amount)
@@ -364,13 +377,17 @@ public partial class MainForm : LocalizedForm
         btnCancelOrder.Enabled = order?.IsOpen == true;
     }
 
+    /// <summary>Abre la orden seleccionada.</summary>
     private async void btnEditOrder_Click(object sender, EventArgs e) => await EditSelectedOrderAsync();
 
+    /// <summary>Pasa la orden seleccionada a En proceso.</summary>
     private async void btnStartOrder_Click(object sender, EventArgs e) => await ChangeSelectedStatusAsync(OrderStatus.InProgress, null);
 
+    /// <summary>Finaliza la orden seleccionada, previa confirmación.</summary>
     private async void btnCompleteOrder_Click(object sender, EventArgs e) =>
         await ChangeSelectedStatusAsync(OrderStatus.Completed, "Msg_ConfirmComplete");
 
+    /// <summary>Cancela la orden seleccionada, previa confirmación.</summary>
     private async void btnCancelOrder_Click(object sender, EventArgs e) =>
         await ChangeSelectedStatusAsync(OrderStatus.Cancelled, "Msg_ConfirmCancel");
 
@@ -407,34 +424,41 @@ public partial class MainForm : LocalizedForm
     //  Navegación entre módulos
     // =====================================================================
 
+    /// <summary>Abre el formulario de orden nueva (Ctrl+N).</summary>
     private void NewOrder_Click(object sender, EventArgs e)
     {
         using ServiceOrderForm form = new(_services, null);
         form.ShowDialog(this);
     }
 
+    /// <summary>Abre el módulo de clientes y vehículos (Ctrl+K).</summary>
     private void Customers_Click(object sender, EventArgs e)
     {
         using CustomersForm form = new(_services);
         form.ShowDialog(this);
     }
 
+    /// <summary>Abre el catálogo (Ctrl+U).</summary>
     private void Catalog_Click(object sender, EventArgs e)
     {
         using CatalogForm form = new(_services);
         form.ShowDialog(this);
     }
 
+    /// <summary>Abre los reportes (Ctrl+R).</summary>
     private void Reports_Click(object sender, EventArgs e)
     {
         using ReportsForm form = new(_services);
         form.ShowDialog(this);
     }
 
+    /// <summary>Abre la configuración (Ctrl+,).</summary>
     private void mnuSettings_Click(object sender, EventArgs e) => OpenSettings();
 
+    /// <summary>Cierra la aplicación.</summary>
     private void mnuExit_Click(object sender, EventArgs e) => Close();
 
+    /// <summary>Muestra la ventana Acerca de (F1).</summary>
     private void mnuAbout_Click(object sender, EventArgs e) =>
         Dialogs.Info(this, "Msg_About",
             _services.Settings.Current.BusinessName,
@@ -489,10 +513,13 @@ public partial class MainForm : LocalizedForm
         dgvOrders.Invalidate();
     }
 
+    /// <summary>Pone en el título el nombre del negocio y el de la ventana.</summary>
     private void UpdateTitle() => Text = $"{_services.Settings.Current.BusinessName} — {Localizer.T("MainForm")}";
 
+    /// <summary>Muestra la fecha y hora actual en la barra de estado.</summary>
     private void UpdateClock() => tslStatusClock.Text = DateTime.Now.ToString("f", CultureInfo.CurrentCulture);
 
+    /// <summary>Muestra en la barra de estado el negocio, las órdenes en pantalla y cuántas siguen abiertas.</summary>
     private void UpdateStatusBar()
     {
         tslStatusBusiness.Text = _services.Settings.Current.BusinessName;

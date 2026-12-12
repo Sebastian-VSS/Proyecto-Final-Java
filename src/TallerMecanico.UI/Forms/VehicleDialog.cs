@@ -8,8 +8,11 @@ namespace TallerMecanico.UI.Forms;
 /// </summary>
 public partial class VehicleDialog : LocalizedForm
 {
+    /// <summary>Servicios de la aplicación: repositorios, reglas de negocio y configuración.</summary>
     private readonly AppServices _services;
+    /// <summary>Vehículo que se está capturando o editando.</summary>
     private readonly Vehicle _vehicle;
+    /// <summary>Relaciona cada campo validado con su control, para marcar el error junto al control.</summary>
     private readonly Dictionary<string, Control> _fieldControls;
 
     /// <summary>
@@ -44,6 +47,7 @@ public partial class VehicleDialog : LocalizedForm
         Text = _vehicle.IsNew ? Localizer.T("Vehicle_NewTitle") : Localizer.F("Vehicle_EditTitle", _vehicle.Plate);
     }
 
+    /// <summary>Llena los controles con los datos del vehículo.</summary>
     private void VehicleDialog_Load(object sender, EventArgs e)
     {
         txtPlate.Text = _vehicle.Plate;
