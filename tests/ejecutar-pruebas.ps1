@@ -46,7 +46,8 @@ $solucion = Join-Path $raiz 'TallerMecanico.sln'
 $resultados = Join-Path $raiz 'TestResults'
 $cobertura = Join-Path $resultados 'cobertura'
 
-if (Test-Path -LiteralPath $resultados) { Remove-Item -LiteralPath $resultados -Recurse -Force }
+# Se vacía la carpeta (en lugar de borrarla) por si está abierta en una consola.
+if (Test-Path -LiteralPath $resultados) { Get-ChildItem -LiteralPath $resultados -Force | Remove-Item -Recurse -Force }
 if ($Servidor) { $env:TALLER_TEST_SERVER = $Servidor }
 
 $argumentos = @(
@@ -68,7 +69,8 @@ Write-Host '== Generando el reporte de cobertura' -ForegroundColor Cyan
 Push-Location $raiz
 try {
     & dotnet tool restore | Out-Null
-    & dotnet reportgenerator "-reports:$resultados\**\coverage.cobertura.xml" "-targetdir:$cobertura" `
+    # Solo la carpeta de primer nivel: dotnet test deja otra copia idéntica adjunta al TRX.
+    & dotnet reportgenerator "-reports:$resultados\*\coverage.cobertura.xml" "-targetdir:$cobertura" `
         '-reporttypes:Html;TextSummary;MarkdownSummaryGithub' '-title:Sistema de Gestión para Taller Mecánico' '-verbosity:Warning'
     if ($LASTEXITCODE -ne 0) { throw 'ReportGenerator no pudo generar el reporte de cobertura.' }
 }
@@ -80,16 +82,21 @@ finally {
 $trx = Get-ChildItem -LiteralPath $resultados -Filter 'resultados.trx' -Recurse | Select-Object -First 1
 [xml] $xml = Get-Content -LiteralPath $trx.FullName -Raw -Encoding UTF8
 $contadores = $xml.TestRun.ResultSummary.Counters
-$lineas = (Get-Content -LiteralPath (Join-Path $cobertura 'Summary.txt') -Encoding UTF8 |
-    Where-Object { $_ -match '^\s*(Line|Branch|Method) coverage:' }) -replace '^\s+', ''
+$nombres = @{ Line = 'líneas'; Branch = 'ramas'; Method = 'métodos' }
+$lineas = foreach ($linea in Get-Content -LiteralPath (Join-Path $cobertura 'Summary.txt') -Encoding UTF8) {
+    if ($linea -match '^\s*(Line|Branch|Method) coverage:\s*(.+)$') {
+        'Cobertura de {0}: {1}' -f $nombres[$Matches[1]], ($Matches[2] -replace ' of ', ' de ')
+    }
+}
 
 Write-Host ''
 Write-Host '== Resumen' -ForegroundColor Cyan
+$color = if ($codigoPruebas -eq 0) { 'Green' } else { 'Red' }
 Write-Host ("Pruebas: {0}  Correctas: {1}  Fallidas: {2}  Omitidas: {3}" -f `
-    $contadores.total, $contadores.passed, $contadores.failed, ([int]$contadores.total - [int]$contadores.executed))
-$lineas | ForEach-Object { Write-Host "Cobertura: $_" }
-Write-Host "Resultados: $(Join-Path $resultados 'resultados.html')"
-Write-Host "Cobertura:  $(Join-Path $cobertura 'index.html')"
+    $contadores.total, $contadores.passed, $contadores.failed, ([int]$contadores.total - [int]$contadores.executed)) -ForegroundColor $color
+$lineas | ForEach-Object { Write-Host $_ }
+Write-Host "Reporte de resultados: $(Join-Path $resultados 'resultados.html')"
+Write-Host "Reporte de cobertura:  $(Join-Path $cobertura 'index.html')"
 
 # En GitHub Actions el resumen también aparece en la página de la ejecución.
 if ($env:GITHUB_STEP_SUMMARY) {
@@ -101,6 +108,18 @@ if ($env:GITHUB_STEP_SUMMARY) {
     ) | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding UTF8
     Get-Content -LiteralPath (Join-Path $cobertura 'SummaryGithub.md') -Encoding UTF8 |
         Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding UTF8
+}
+
+# Anotaciones de GitHub Actions: se ven en la página de la ejecución incluso sin iniciar sesión.
+if ($env:GITHUB_ACTIONS -eq 'true') {
+    function ConvertTo-Anotacion([string] $texto) { $texto.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A') }
+    foreach ($fallida in @($xml.TestRun.Results.UnitTestResult | Where-Object { $_.outcome -eq 'Failed' })) {
+        $mensaje = ($fallida.Output.ErrorInfo.Message -replace '\s+', ' ').Trim()
+        Write-Host ('::error title=Prueba fallida::' + (ConvertTo-Anotacion "$($fallida.testName): $mensaje"))
+    }
+    $tipo = if ($codigoPruebas -eq 0) { 'notice' } else { 'error' }
+    $texto = '{0} pruebas: {1} correctas, {2} fallidas. {3}.' -f $contadores.total, $contadores.passed, $contadores.failed, ($lineas -join '; ')
+    Write-Host ("::$tipo title=Resultado de las pruebas::" + (ConvertTo-Anotacion $texto))
 }
 
 if ($Abrir) {
